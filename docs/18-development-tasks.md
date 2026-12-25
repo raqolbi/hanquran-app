@@ -78,7 +78,7 @@ Dokumen ini adalah **single source of truth** untuk seluruh backlog implementasi
 | 12b       | Audit Bug & Hardening             | 13     | 3      | 7      | 3      | 13      | ✅ Selesai (P12b-1–P12b-13) — 2 Nov 2026     |
 | 13        | Sorot Kata (quran-align)          | 10     | 0      | 8      | 2      | 10      | ✅ Selesai (P13-1–P13-10) — 2 Nov 2026       |
 | 14        | Perbaikan Lanjutan Audit          | 10     | 0      | 5      | 5      | 9       | ✅ Kode selesai — uji iPhone P14-4 ⏳ (`docs/39`) |
-| 15        | Ulang Kata (Hafalan per Kata)     | 12     | 0      | 10     | 2      | 11      | ✅ Web selesai — uji iOS/Android P15-12 ⏳ (`docs/38`) |
+| 15        | Ulang Kata (Hafalan per Kata)     | 12     | 0      | 10     | 2      | 11      | ✅ Web & Android selesai — uji iOS P15-12 ⏳ (`docs/38`) |
 | **TOTAL** |                                   | **110** | **50** | **37** | **23** | **100** | (+ Phase 9; + Phase 10 SEO; + Phase 10b hardening; + Phase 11 CWV; + Phase 11b LCP gate; + Phase 12 F8; + Phase 12b audit) |
 
 
@@ -1532,7 +1532,7 @@ Catatan lingkungan: `npm run lint` tidak dapat dijalankan karena ESLint bukan de
 
 # 🔁 Phase 15 — Ulang Kata (Hafalan per Kata)
 
-**Status:** ✅ Selesai di web (2 Nov 2026) — uji perangkat iOS/Android menunggu (P15-12)
+**Status:** ✅ Selesai di web (2 Nov 2026) — uji perangkat iOS menunggu (P15-12)
 **Spek:** [`docs/38-word-loop-spec.md`](./38-word-loop-spec.md)
 **Bergantung pada:** Phase 13 (data waktu per kata)
 
@@ -1562,23 +1562,23 @@ Catatan lingkungan: `npm run lint` tidak dapat dijalankan karena ESLint bukan de
 - [x] [NEW] P15-9 — jeda menirukan (P2)
 - [x] [A11Y] P15-10 — aksesibilitas (P1)
 - [x] [NEW] P15-11 — analytics (P3)
-- [ ] [TEST] P15-12 — test & uji perangkat (P1) — unit test ✅ (`word-clip`, `word-loop-engine`), uji web Playwright ✅ (meleset ≤ 31 ms); uji iPhone & APK Android ⏳
+- [ ] [TEST] P15-12 — test & uji perangkat (P1) — unit test ✅ (`word-clip`, `word-loop-engine`), uji web Playwright ✅ (meleset ≤ 31 ms); APK Android 10 ✅ (26 Des 2026); uji iPhone ⏳
 ---
 
 # 🧭 Phase 16 — Rilis 0.7.0 (25 Des 2026)
 
-**Status:** ✅ Kode selesai — uji HP menunggu (P16-9)
+**Status:** ✅ Selesai — dirilis 26 Des 2026
 **Spek:** [`docs/66-rilis-0.7.0-spec.md`](./66-rilis-0.7.0-spec.md)
 
 - [x] [NEW] P16-1 — Data juz, atribusi, dan pembaca rujukan ayat (P0)
 - [x] [NEW] P16-2 — Lembar **Ke ayat** di halaman surat (P0)
 - [x] [NEW] P16-3 — Filter Juz dan baris **Buka** di pencarian (P0)
 - [x] [NEW] P16-4 — Sakelar Mode Murotal di pemutar (P0)
-- [x] [NEW] P16-5 — Salin dan bagikan ayat, web dan APK (P0) — APK belum diuji di HP
+- [x] [NEW] P16-5 — Salin dan bagikan ayat, web dan APK (P0)
 - [x] [UPDATE] P16-6 — Gerbang Threads diganti kartu ajakan (P0)
 - [x] [NEW] P16-7 — Info aplikasi Android (P1)
 - [x] [DOC] P16-8 — `CONTRIBUTING.md`, README, `RELEASE.md` (P1)
-- [ ] [TEST] P16-9 — Uji §10 di HP, lalu tag `v0.7.0` (P0)
+- [x] [TEST] P16-9 — Uji §10 di HP, lalu tag `v0.7.0` (P0) — Android 10; hasil di `docs/66` §10.1
 
 ---
 

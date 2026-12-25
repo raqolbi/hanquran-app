@@ -55,7 +55,7 @@ Selain versi web di repo ini, ada [aplikasi Android HanQuran](https://store.qolc
 
 | Aspek | Keterangan |
 |-------|------------|
-| **Versi** | `0.7.0` (belum di-tag) |
+| **Versi** | `0.7.0` (26 Des 2026) |
 | **Scope** | MVP V1 dibekukan di [`docs/20-mvp-freeze.md`](./docs/20-mvp-freeze.md) |
 | **Implementasi** | Core MVP + Growth `0.2.0`–`0.7.0` — lihat [`RELEASE.md`](./RELEASE.md) |
 | **Pengujian** | 567 test (Vitest), semua lulus; `typecheck` & `lint` di CI |
@@ -63,7 +63,7 @@ Selain versi web di repo ini, ada [aplikasi Android HanQuran](https://store.qolc
 
 **Sudah diimplementasikan** (diverifikasi dari codebase): daftar 114 surat (di-SSG, ada di HTML awal), detail surat (SSG + SEO), audio player (kecepatan putar 0.5×–1.5×, prefetch ayat berikutnya), 14 qari, **sorot kata** (12 qari, data quran-align), **Ulang Kata** (ketuk/seret kata + jeda menirukan), repeat engine + badge progress `x/y`, mode fokus (+ pintasan keyboard), **Mode Murotal**, Media Session (lock screen), favorit surat, lanjutkan hafalan, auto follow playback, layar Tentang HanQuran, i18n UI (`id` / `en`), unduh offline per surat, Service Worker, PWA (manifest, install prompt, offline shell, splash), Vercel Analytics, aplikasi Android (Capacitor), lompat ke ayat & juz, salin & bagikan ayat, font Amiri Quran untuk rasm Utsmani.
 
-**Belum selesai / di luar MVP V1** (dokumentasi resmi): uji perangkat iPhone & APK untuk Ulang Kata / audio offline / kecepatan putar, sorot kata untuk Al-Juhaynee & Warsh, persist posisi audio, verifikasi E2E offline, error tracking produksi, seluruh kriteria rilis di [`docs/20-mvp-freeze.md`](./docs/20-mvp-freeze.md) §9.
+**Belum selesai / di luar MVP V1** (dokumentasi resmi): uji perangkat iPhone untuk Ulang Kata / audio offline / kecepatan putar, sorot kata untuk Al-Juhaynee & Warsh, persist posisi audio, verifikasi E2E offline, error tracking produksi, seluruh kriteria rilis di [`docs/20-mvp-freeze.md`](./docs/20-mvp-freeze.md) §9.
 
 ---
 

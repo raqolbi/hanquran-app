@@ -1,7 +1,7 @@
 # 66 — Spesifikasi Rilis 0.7.0
 
 **Tanggal:** 25 Desember 2026
-**Status:** Diimplementasikan 25 Desember 2026 — uji HP menunggu
+**Status:** Dirilis 26 Desember 2026 — diuji di Android 10, iPhone belum
 **Konsisten dengan:** `docs/08` (wireframe), `docs/09` (design system), `docs/10` (high-fidelity), `docs/12` (komponen)
 **Mengubah:** `docs/34` (Gerbang Threads menjadi kartu yang bisa ditutup)
 **Penomoran:** nomor 40–65 sengaja dilewati karena dipakai dokumen lain di luar repo ini
@@ -266,3 +266,17 @@ Semua label ditambahkan di `messages/id.json` dan `messages/en.json`.
 12. `NEXT_PUBLIC_ANDROID_APP_URL=-` menghilangkan semua info aplikasi Android.
 13. Tombol Back menutup lembar **Ke ayat** lebih dulu.
 14. Lama yang belum teruji: Ulang Kata dan audio offline di iPhone dan APK (`docs/18` P14-4, P15-12).
+
+### 10.1 Hasil uji 26 Desember 2026
+
+APK debug di Huawei JEF-NX9 (Android 10), dengan ketukan sungguhan lewat `adb`.
+
+| Kriteria | Hasil |
+|----------|-------|
+| 1–8, 10, 13 | ✅ Lolos di HP |
+| 9, 12 | ✅ Lewat test otomatis |
+| 11 | ✅ Di Android tidak kembali setelah ditutup; iPhone lewat test otomatis |
+| 14 | ✅ APK: Ulang Kata dan audio offline berjalan. ⏳ iPhone belum |
+| Murotal lintas surat saat layar mati | ✅ Al-Kausar lanjut ke Al-Kafirun |
+
+Temuan: kotak "Mengulang kata" tembus pandang di WebView. Sudah diperbaiki.

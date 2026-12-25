@@ -62,7 +62,7 @@ Satu atau dua kalimat: apa yang berubah bagi pengguna.
 
 ## Riwayat
 
-### [0.7.0] — YYYY-MM-DD (belum dirilis — isi tanggal saat deploy production)
+### [0.7.0] — 2026-12-26
 
 #### Ringkasan
 
@@ -85,6 +85,7 @@ Ayat mana pun kini bisa dibuka langsung, dan ayat bisa disalin atau dibagikan. P
 - Membuka surat tidak lagi memotong judul di bagian atas
 - Nama surat memakai ejaan Indonesia; pencarian menerima kedua ejaan
 - Daftar surat, kartu Lanjutkan Membaca, dan header surat lebih ringkas
+- Kotak "Mengulang kata" tidak lagi tembus pandang di aplikasi Android
 
 #### Catatan penting
 
@@ -95,16 +96,16 @@ Ayat mana pun kini bisa dibuka langsung, dan ayat bisa disalin atau dibagikan. P
 
 #### Masalah yang diketahui
 
-- Ulang Kata & audio offline (Range 206) belum diuji di iPhone dan APK Android (`docs/18` P14-4, P15-12)
-- Salin & bagikan ayat belum diuji di APK
+- Belum diuji di iPhone: Ulang Kata, audio offline (Range 206), dan fitur baru 0.7.0 (`docs/18` P14-4, P15-12)
+- Belum diuji di Android 15/16 (tampilan edge-to-edge)
 
 #### Uji sebelum rilis
 
 - [x] Unit test penuh (567 test), `npm run typecheck`, `npm run lint`
 - [x] Alur utama diperiksa di browser, lebar 360 px
-- [ ] Kriteria uji `docs/66` §10 di HP
-- [ ] Production deploy
-- [ ] `git tag v0.7.0`
+- [x] Kriteria uji `docs/66` §10 di HP Huawei JEF-NX9 (Android 10), 26 Des 2026
+- [x] Production deploy
+- [x] `git tag v0.7.0`
 
 ### [0.6.0] — YYYY-MM-DD (belum dirilis — isi tanggal saat deploy production)
 
