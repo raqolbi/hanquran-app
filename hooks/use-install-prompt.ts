@@ -38,6 +38,7 @@ export function useInstallPrompt(): UseInstallPromptResult {
       return;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- dibaca setelah hidrasi (localStorage/display-mode tidak ada di server); di render awal akan mismatch
     setInstalled(isAppInstalled());
     setDismissed(isInstallBannerDismissed());
     setReady(true);

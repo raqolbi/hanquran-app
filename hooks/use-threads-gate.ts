@@ -53,6 +53,7 @@ export function useThreadsGate(): UseThreadsGateResult {
 
   useEffect(() => {
     if (isThreadsGateCompleted()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- dibaca setelah hidrasi (localStorage tidak ada di server); di render awal akan mismatch
       setStatus('completed');
     }
   }, []);

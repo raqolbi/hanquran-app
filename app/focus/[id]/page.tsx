@@ -104,13 +104,22 @@ function FocusModeLoaded({
     remeasureKey: `${isActiveAyahPlaying}-${showTranslation}-${showTransliteration}`,
   });
 
-  useEffect(() => {
-    setActiveAyah(clampAyahNumber(startAyah, surah.ayahs.length));
-  }, [startAyah, surah.ayahs.length]);
+  // `?ayah` berubah (navigasi di halaman yang sama): pindah ke ayat itu.
+  // Disesuaikan saat render, bukan di effect.
+  const [syncedStartAyah, setSyncedStartAyah] = useState(initialAyah);
+  const startAyahChanged = syncedStartAyah !== initialAyah;
+  if (startAyahChanged) {
+    setSyncedStartAyah(initialAyah);
+    setActiveAyah(initialAyah);
+  }
 
-  useEffect(() => {
-    if (isActiveAyahPlaying || activeAyah !== initialAyah) setEngaged(true);
-  }, [isActiveAyahPlaying, activeAyah, initialAyah]);
+  if (
+    !startAyahChanged &&
+    !engaged &&
+    (isActiveAyahPlaying || activeAyah !== initialAyah)
+  ) {
+    setEngaged(true);
+  }
 
   const currentAyah = useMemo(
     () => surah.ayahs.find((a) => a.number === activeAyah) ?? surah.ayahs[0],

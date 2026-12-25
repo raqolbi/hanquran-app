@@ -63,6 +63,7 @@ export function useSurah(surahId: string, initialSurah?: SurahData | null): UseS
     if (
       !shouldFetchSurah({ seedMatches, translationLanguage, reloadToken })
     ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- pola muat data: seed/terjemahan berubah → status muat diset ulang; sama dengan use-surah-list
       setSurah((current) =>
         current === initialSurah ? current : initialSurah ?? null,
       );

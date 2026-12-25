@@ -40,6 +40,7 @@ export function useSurahList(
     const seedMatches = Boolean(initialSurahs?.length);
 
     if (seedMatches && reloadToken === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- pola muat data: status ikut berubah saat locale/seed berubah; menulis ulang ke cache data perlu uji hidrasi tersendiri
       setSurahs((current) =>
         current === initialSurahs ? current : initialSurahs ?? [],
       );

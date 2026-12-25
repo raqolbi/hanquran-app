@@ -135,14 +135,21 @@ function RepeatSettingsForm({
   const [draftFrom, setDraftFrom] = React.useState<number>(fromAyah ?? 1);
   const [draftTo, setDraftTo] = React.useState<number>(toAyah ?? totalAyahs);
 
-  React.useEffect(() => {
+  // Draf diisi ulang dari nilai aktif setiap dialog dibuka (atau nilai aktif
+  // berubah saat terbuka). Disesuaikan saat render, bukan di effect.
+  const draftSource = open
+    ? [repeatCount, targetType, fromAyah, toAyah, totalAyahs].join('|')
+    : null;
+  const [syncedDraftSource, setSyncedDraftSource] = React.useState<string | null>(null);
+  if (draftSource !== syncedDraftSource) {
+    setSyncedDraftSource(draftSource);
     if (open) {
       setDraftCount(repeatCount);
       setDraftTarget(targetType);
       setDraftFrom(fromAyah ?? 1);
       setDraftTo(toAyah ?? totalAyahs);
     }
-  }, [open, repeatCount, targetType, fromAyah, toAyah, totalAyahs]);
+  }
 
   const rangeValid =
     draftTarget !== 'ayah_range' ||

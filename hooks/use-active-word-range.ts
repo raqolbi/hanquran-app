@@ -48,18 +48,19 @@ export function useActiveWordRange({
   enabled,
 }: UseActiveWordRangeInput): UseActiveWordRangeResult {
   const available = enabled && hasWordTimings(reciterId);
-  const [timings, setTimings] = useState<SurahWordTimings | null>(null);
+  const timingsKey = `${reciterId}:${surahId}`;
+  const [loadedTimings, setLoadedTimings] = useState<{ key: string; data: SurahWordTimings | null } | null>(null);
+  // Hanya pakai data milik surat & qari saat ini (tanpa reset di effect).
+  const timings = available && loadedTimings?.key === timingsKey ? loadedTimings.data : null;
   const [range, setRange] = useState<WordRange | null>(null);
 
   useEffect(() => {
-    if (!available) {
-      setTimings(null);
-      return;
-    }
+    if (!available) return;
 
     let cancelled = false;
+    const key = `${reciterId}:${surahId}`;
     void loadSurahWordTimings(reciterId, surahId).then((result) => {
-      if (!cancelled) setTimings(result);
+      if (!cancelled) setLoadedTimings({ key, data: result });
     });
     return () => {
       cancelled = true;
@@ -70,10 +71,7 @@ export function useActiveWordRange({
 
   useEffect(() => {
     const segments = timings?.[ayahNumber];
-    if (!available || !segments) {
-      setRange(null);
-      return;
-    }
+    if (!available || !segments) return;
 
     let frame = 0;
 
@@ -145,5 +143,6 @@ export function useActiveWordRange({
     };
   }, [available, timings, surahId, ayahNumber, reciterId]);
 
-  return { available: available && !!timings?.[ayahNumber], range };
+  const hasSegments = available && !!timings?.[ayahNumber];
+  return { available: hasSegments, range: hasSegments ? range : null };
 }

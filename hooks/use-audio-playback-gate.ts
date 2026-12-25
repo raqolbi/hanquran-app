@@ -21,18 +21,21 @@ export function useAudioPlaybackGate(
   const connectionStatus = useOfflineStore((s) => s.connectionStatus);
   const manifestKey = downloadManifestKey(surahId, reciterId);
   const downloadStatus = useOfflineStore((s) => s.downloadStatuses[manifestKey]);
-  const [offlinePlayable, setOfflinePlayable] = useState<boolean | null>(null);
+  // Hasil cek async disimpan bersama kuncinya; nilai lama (ayat/qari lain)
+  // otomatis diabaikan tanpa reset state di effect.
+  const checkKey = `${connectionStatus}:${downloadStatus}:${reciterId}:${surahId}:${currentAyah}`;
+  const [offlineCheck, setOfflineCheck] = useState<{ key: string; playable: boolean } | null>(null);
+  const offlinePlayable =
+    connectionStatus !== 'offline'
+      ? null
+      : downloadStatus === 'ready'
+        ? true
+        : offlineCheck?.key === checkKey
+          ? offlineCheck.playable
+          : null;
 
   useEffect(() => {
-    if (connectionStatus !== 'offline') {
-      setOfflinePlayable(null);
-      return;
-    }
-
-    if (downloadStatus === 'ready') {
-      setOfflinePlayable(true);
-      return;
-    }
+    if (connectionStatus !== 'offline' || downloadStatus === 'ready') return;
 
     let cancelled = false;
 
@@ -44,7 +47,7 @@ export function useAudioPlaybackGate(
       currentAyah,
     ).then((playable) => {
       if (!cancelled) {
-        setOfflinePlayable(playable);
+        setOfflineCheck({ key: checkKey, playable });
       }
     });
 
@@ -57,6 +60,7 @@ export function useAudioPlaybackGate(
     reciterId,
     surahId,
     currentAyah,
+    checkKey,
   ]);
 
   const isPlaybackBlocked = useMemo(() => {

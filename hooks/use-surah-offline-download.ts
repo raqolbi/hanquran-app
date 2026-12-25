@@ -79,10 +79,14 @@ export function useSurahOfflineDownload({
     };
   }, [surahId, reciterId]);
 
-  useEffect(() => {
+  // Ganti surat/qari: hapus pesan & progres lama (saat render, bukan di effect).
+  const targetKey = `${surahId}:${reciterId}`;
+  const [syncedTargetKey, setSyncedTargetKey] = useState(targetKey);
+  if (syncedTargetKey !== targetKey) {
+    setSyncedTargetKey(targetKey);
     setErrorMessage(null);
     setProgress(null);
-  }, [reciterId, surahId]);
+  }
 
   const saveOffline = useCallback(async () => {
     if (downloadStatus === 'ready' || downloadStatus === 'downloading' || isSaving) {

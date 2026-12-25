@@ -174,9 +174,8 @@ function SurahDetailView({
       remeasureKey: `${isPlaying}-${showTranslation}-${showTransliteration}`,
     });
 
-  useEffect(() => {
-    if (isPlaying) setEngaged(true);
-  }, [isPlaying]);
+  // Audio diputar = ada interaksi (docs/39 A1); disesuaikan saat render, bukan di effect.
+  if (isPlaying && !engaged) setEngaged(true);
 
   const wordLoop = useWordLoopControls({
     surahId: surah.number,
