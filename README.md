@@ -346,7 +346,7 @@ npm run android:bundle        # AAB release (butuh keystore — lihat di bawah)
 | Rilis 0.7.0: lompat ayat, bagikan, kartu ajakan | [`docs/66-rilis-0.7.0-spec.md`](./docs/66-rilis-0.7.0-spec.md) |
 | Keystore lokal | `android/keystore.properties.example` → salin ke `keystore.properties` (**jangan commit**) |
 | CI export | `.github/workflows/android-export.yml` |
-| CI AAB (opsional) | `.github/workflows/android-aab.yml` (`workflow_dispatch` / tag `v*`) |
+| CI AAB (opsional) | `.github/workflows/android-aab.yml` (`workflow_dispatch`, hanya manual) |
 
 Catatan rilis: [`RELEASE.md`](./RELEASE.md).
 

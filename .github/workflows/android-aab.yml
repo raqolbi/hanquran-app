@@ -3,11 +3,9 @@
 # Spek: docs/32 Phase A5 (P2).
 name: Android AAB
 
+# Hanya dijalankan manual: versi open source tidak dirilis ke Play Store.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
 
 concurrency:
   group: android-aab-${{ github.ref }}

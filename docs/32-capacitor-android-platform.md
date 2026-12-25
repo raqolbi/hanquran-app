@@ -806,7 +806,7 @@ Dokumen ini (`docs/32`) adalah **sumber kebenaran** untuk kebutuhan Capacitor sa
 
 - [x] [NEW] CI: merge `main` / tag → artefak AAB Internal Testing (opsional)
   - Prioritas: P2
-  - File: `.github/workflows/android-aab.yml` (`workflow_dispatch` + tag `v*`); upload Play tetap manual setelah secret keystore
+  - File: `.github/workflows/android-aab.yml` (`workflow_dispatch`, hanya manual); upload Play tetap manual setelah secret keystore
 
 - [x] [NEW] Workflow tag `v*` → artefak AAB (manual approval upload Play)
   - Prioritas: P2
