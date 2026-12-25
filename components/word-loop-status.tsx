@@ -113,7 +113,8 @@ export function WordLoopStatus({ surahId, bottomOffset }: WordLoopStatusProps) {
           >
             <div
               ref={chipRef}
-              className="pointer-events-auto flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50/95 py-1.5 pl-3 pr-1.5 text-sm text-amber-950 shadow-md backdrop-blur-sm"
+              // Solid: di WebView Android ayat di belakangnya tembus lewat latar transparan.
+              className="pointer-events-auto flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 py-1.5 pl-3 pr-1.5 text-sm text-amber-950 shadow-md"
             >
               <Repeat2 size={16} aria-hidden="true" className="shrink-0 text-amber-600" />
               <span className="flex flex-col leading-tight">
@@ -123,7 +124,7 @@ export function WordLoopStatus({ surahId, bottomOffset }: WordLoopStatusProps) {
                 ) : null}
               </span>
               {loop.cycles > 0 || loop.phase !== 'playing' ? (
-                <span className="tabular-nums text-amber-800/80">
+                <span className="shrink-0 whitespace-nowrap tabular-nums text-amber-800/80">
                   {[
                     loop.cycles > 0 ? t('cycles', { count: loop.cycles }) : null,
                     loop.phase === 'gap'
@@ -140,7 +141,7 @@ export function WordLoopStatus({ surahId, bottomOffset }: WordLoopStatusProps) {
               <button
                 type="button"
                 onClick={() => stopWordLoop('user')}
-                className="ml-1 inline-flex min-h-8 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-amber-900 shadow-sm ring-1 ring-amber-300 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="ml-1 inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-amber-900 shadow-sm ring-1 ring-amber-300 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
                 aria-label={t('stopAriaLabel')}
               >
                 <X size={14} aria-hidden="true" />
