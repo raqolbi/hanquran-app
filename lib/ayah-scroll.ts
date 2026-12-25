@@ -25,8 +25,19 @@ export function scrollToAyah(
     return false;
   }
 
+  const viewportHeight = getViewportHeight();
+  // Halaman masih di atas dan ayat sudah terlihat utuh di atas pemutar: jangan
+  // digulir. Guliran kecil hanya memotong header (tombol kembali & judul) di
+  // bawah status bar (uji nova 5T Android 10).
+  if (typeof window !== 'undefined' && window.scrollY <= 0) {
+    const rect = element.getBoundingClientRect();
+    if (rect.height > 0 && rect.top >= 0 && rect.bottom <= viewportHeight - bottomInset) {
+      return true;
+    }
+  }
+
   const viewport = getReadableViewport(
-    getViewportHeight(),
+    viewportHeight,
     bottomInset,
     measureSurahDetailTopInset(),
   );
