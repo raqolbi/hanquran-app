@@ -69,3 +69,30 @@ describe('matchesSurahSearch', () => {
     expect(matchesSurahSearch('baqarah', alFaatiha)).toBe(false);
   });
 });
+
+describe('matchesSurahSearch — dua ejaan', () => {
+  const fatihah = {
+    number: 1,
+    englishName: 'Al-Fatihah',
+    latinNames: { id: 'Al-Fatihah', en: 'Al-Faatiha' },
+    meaning: 'Pembukaan',
+    arabicName: 'الفاتحة',
+  };
+  const ali = {
+    number: 3,
+    englishName: "Ali 'Imran",
+    latinNames: { id: "Ali 'Imran", en: 'Aal-i-Imraan' },
+    meaning: 'Keluarga Imran',
+    arabicName: 'آل عمران',
+  };
+
+  it('ejaan Indonesia dan Tanzil sama-sama ketemu', () => {
+    for (const q of ['fatihah', 'al fatiha', 'faatiha', 'Al-Faatiha']) {
+      expect(matchesSurahSearch(q, fatihah)).toBe(true);
+    }
+    for (const q of ['ali imran', "ali 'imran", 'aal-i-imraan', 'imran']) {
+      expect(matchesSurahSearch(q, ali)).toBe(true);
+    }
+    expect(matchesSurahSearch('baqarah', fatihah)).toBe(false);
+  });
+});

@@ -69,11 +69,12 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
 
       <main className="relative z-10 -mt-3 rounded-t-[1.75rem] bg-background pb-8 shadow-[0_-4px_24px_rgba(0,0,0,0.05)] sm:pb-12 sm:-mt-4 sm:rounded-t-[2rem]">
         <div className="max-w-3xl mx-auto space-y-6 px-4 pt-8 sm:px-6 sm:pt-10">
+          {/* Cari surat selalu terlihat tanpa menggulir. */}
+          <SearchInput onSearch={setSearchQuery} />
+
           <ContinueReadingSection surahs={surahs} />
 
           <InstallBanner />
-
-          <SearchInput onSearch={setSearchQuery} />
 
           <FilterChips onFilterChange={setSelectedFilter} />
 
@@ -88,7 +89,7 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
               showHomeButton={false}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               {surahsWithFavorites.length > 0 ? (
                 surahsWithFavorites.map((surah) => (
                   <LazySurahCard
@@ -96,6 +97,7 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
                     number={surah.number}
                     arabicName={surah.arabicName}
                     englishName={surah.englishName}
+                    latinNames={surah.latinNames}
                     meaning={surah.meaning}
                     meaningTranslations={surah.meaningTranslations}
                     ayahCount={surah.ayahCount}

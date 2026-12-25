@@ -10,7 +10,7 @@ import { SurahCard, type SurahCardProps } from '@/components/surah-card';
  * Browser melewati render/paint kartu di luar viewport; `contain-intrinsic-size`
  * menjaga tinggi perkiraan agar scrollbar tidak melompat.
  */
-const CARD_INTRINSIC_SIZE = 'auto 7.5rem';
+const CARD_INTRINSIC_SIZE = 'auto 4.5rem';
 
 export function LazySurahCard(props: SurahCardProps) {
   return (

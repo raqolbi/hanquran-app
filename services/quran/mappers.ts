@@ -4,6 +4,7 @@ import type {
 } from './dataset-types';
 import type { RevelationType, SurahAyah, SurahData, SurahSummary } from './app-types';
 import type { AppLocale } from '@/types';
+import { surahNameId } from '@/data/surah-names-id';
 
 const DEFAULT_LANGUAGE = 'id';
 
@@ -15,6 +16,11 @@ export function getSurahMeaning(surah: DatasetSurahFile, locale: AppLocale): str
   return locale === 'en' ? surah.name_en : surah.meaning;
 }
 
+/** Nama Latin surat: ejaan Indonesia untuk `id`, Tanzil untuk `en`. */
+export function getSurahLatinName(surah: DatasetSurahFile, locale: AppLocale): string {
+  return locale === 'en' ? surah.name_simple : (surahNameId(surah.id) ?? surah.name_simple);
+}
+
 export function mapSurahToSummary(
   surah: DatasetSurahFile,
   locale: AppLocale = 'id',
@@ -22,7 +28,8 @@ export function mapSurahToSummary(
   return {
     number: surah.id,
     arabicName: surah.name_ar,
-    englishName: surah.name_simple,
+    englishName: getSurahLatinName(surah, locale),
+    latinNames: { id: surahNameId(surah.id) ?? surah.name_simple, en: surah.name_simple },
     meaning: getSurahMeaning(surah, locale),
     meaningTranslations: { id: surah.meaning, en: surah.name_en },
     ayahCount: surah.ayah_count,

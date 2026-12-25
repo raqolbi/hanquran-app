@@ -50,7 +50,7 @@
     "searchAriaLabel": "Search surahs",
     "continueMemorization": "Continue Reading",
     "ayahProgress": "Verse {ayah} • {percent}% of surah",
-    "memorizedProgress": "Last read: verse {current} of {total}",
+    "memorizedProgress": "Verse {current} of {total}",
     "encouragement": "Keep going — you're doing great!",
     "continueReadingAria": "Continue {surah} at verse {ayah}",
     "favoritesEmpty": "Mark surahs as favorites to see them here",
@@ -74,7 +74,7 @@
     "saveOfflineDownloading": "Downloading audio...",
     "saveOfflineAriaLabel": "Save surah audio for offline use",
     "offlineDownloadProgress": "{completed} of {total} verses downloaded",
-    "compactAyah": "Verse {n}",
+    "compactAyah": "Active verse {n}",
     "compactFocus": "Focus mode"
   },
   "audio": {

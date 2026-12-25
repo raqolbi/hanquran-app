@@ -11,7 +11,9 @@ describe('readSurahForServer', () => {
 
     if (!surah) throw new Error('surat 1 harus tersedia');
     expect(surah.number).toBe(1);
-    expect(surah.englishName).toBe('Al-Faatiha');
+    // Ejaan Indonesia untuk locale id; Tanzil tetap di latinNames.en.
+    expect(surah.englishName).toBe('Al-Fatihah');
+    expect(surah.latinNames).toEqual({ id: 'Al-Fatihah', en: 'Al-Faatiha' });
     expect(surah.ayahs).toHaveLength(7);
     expect(surah.ayahs[0]!.transliteration).toContain('Bismill');
     expect(surah.ayahs[0]!.translation).toContain('Dengan nama Allah');
@@ -37,7 +39,7 @@ describe('readSurahListForServer', () => {
     expect(surahs).toHaveLength(114);
     expect(surahs[0]).toMatchObject({
       number: 1,
-      englishName: 'Al-Faatiha',
+      englishName: 'Al-Fatihah',
       ayahCount: 7,
       type: 'Meccan',
     });

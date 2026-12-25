@@ -50,7 +50,7 @@
     "searchAriaLabel": "Cari surat",
     "continueMemorization": "Lanjutkan Membaca",
     "ayahProgress": "Ayat {ayah} • {percent}% surat",
-    "memorizedProgress": "Terakhir dibaca: ayat {current} dari {total}",
+    "memorizedProgress": "Ayat {current} dari {total}",
     "encouragement": "Terus semangat! Kamu hebat.",
     "continueReadingAria": "Lanjutkan {surah} ayat {ayah}",
     "favoritesEmpty": "Tandai surat favorit untuk melihatnya di sini",
@@ -74,7 +74,7 @@
     "saveOfflineDownloading": "Mengunduh audio...",
     "saveOfflineAriaLabel": "Simpan audio surat untuk pemakaian offline",
     "offlineDownloadProgress": "{completed} dari {total} ayat diunduh",
-    "compactAyah": "Ayat {n}",
+    "compactAyah": "Ayat aktif {n}",
     "compactFocus": "Mode Fokus"
   },
   "audio": {

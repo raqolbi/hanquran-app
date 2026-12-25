@@ -18,6 +18,7 @@ export function matchesSurahSearch(
   query: string,
   surah: {
     englishName: string;
+    latinNames?: { id: string; en: string };
     meaning: string;
     meaningTranslations?: { id: string; en: string };
     arabicName: string;
@@ -29,6 +30,10 @@ export function matchesSurahSearch(
 
   const fields = [
     normalizeSearchText(surah.englishName),
+    // Kedua ejaan selalu dicari: "fatihah" dan "faatiha".
+    ...(surah.latinNames
+      ? [normalizeSearchText(surah.latinNames.id), normalizeSearchText(surah.latinNames.en)]
+      : []),
     normalizeSearchText(surah.meaning),
     ...(surah.meaningTranslations
       ? [

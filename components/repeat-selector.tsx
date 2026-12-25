@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings } from 'lucide-react';
+import { Repeat, SlidersHorizontal } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -90,12 +90,11 @@ export function RepeatSelector({
       >
         <SelectValue>
           <span className="flex items-center gap-1.5">
-            <span
-              className={cn('leading-none', variant === 'inline' ? 'text-base' : 'text-lg')}
-              aria-hidden
-            >
-              {currentOption.emoji}
-            </span>
+            {/* Ikon garis di bilah pemutar; emoji bertingkat tetap di daftar pilihan. */}
+            <Repeat
+              className={cn('shrink-0 text-primary', variant === 'inline' ? 'size-4' : 'size-[18px]')}
+              aria-hidden="true"
+            />
             <span className={variant === 'inline' ? 'font-medium' : undefined}>
               {currentLabel}
             </span>
@@ -149,7 +148,7 @@ export function RepeatSelector({
       )}
       aria-label={t('settingsAriaLabel')}
     >
-      <Settings size={variant === 'inline' ? 16 : 18} />
+      <SlidersHorizontal size={variant === 'inline' ? 16 : 18} aria-hidden="true" />
     </button>
   );
 

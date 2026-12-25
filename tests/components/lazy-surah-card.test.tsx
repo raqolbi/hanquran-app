@@ -38,7 +38,7 @@ describe('LazySurahCard', () => {
     const wrapper = container.firstElementChild as HTMLElement;
 
     expect(wrapper.style.contentVisibility).toBe('auto');
-    expect(wrapper.style.containIntrinsicSize).toBe('auto 7.5rem');
+    expect(wrapper.style.containIntrinsicSize).toBe('auto 4.5rem');
   });
 
   it('tidak bergantung pada IntersectionObserver untuk menampilkan isi', async () => {

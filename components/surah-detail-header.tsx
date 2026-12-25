@@ -37,41 +37,39 @@ export function SurahDetailHeader({
       transition={{ duration: 0.3 }}
       className="bg-background"
     >
-      <div className="max-w-3xl mx-auto px-4 py-3 flex items-center short-landscape:hidden">
-        <NativeAwareLink
-          href={routes.home()}
-          className="p-2 hover:bg-secondary rounded-lg transition-colors -ml-2"
-          aria-label={t('backToSurahList')}
-        >
-          <ArrowLeft size={20} className="text-foreground" />
-        </NativeAwareLink>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 py-6 border-t border-border short-landscape:py-2 short-landscape:border-t-0">
-        <div className="flex items-start justify-between mb-4 short-landscape:mb-0 short-landscape:items-center short-landscape:gap-2">
+      {/* Tombol kembali satu baris dengan judul, jadi tetap terlihat walau
+          halaman langsung digulir ke ayat terakhir dibaca. */}
+      <div className="max-w-3xl mx-auto px-4 pb-4 pt-3 short-landscape:py-2">
+        <div className="mb-3 flex items-center gap-2 short-landscape:mb-0">
           <NativeAwareLink
             href={routes.home()}
-            className="hidden short-landscape:flex p-2 hover:bg-secondary rounded-lg transition-colors shrink-0"
+            className="-ml-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-secondary"
             aria-label={t('backToSurahList')}
           >
-            <ArrowLeft size={18} className="text-foreground" />
+            <ArrowLeft size={22} className="text-foreground" aria-hidden="true" />
           </NativeAwareLink>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-3xl font-bold text-foreground short-landscape:text-lg short-landscape:truncate">
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-2xl font-bold text-foreground short-landscape:text-lg">
               {surahName}
             </h1>
-            <p className="text-sm text-muted-foreground mt-1 short-landscape:mt-0 short-landscape:text-xs short-landscape:truncate">
-              {arabicName}
-            </p>
           </div>
+          <p
+            lang="ar"
+            dir="rtl"
+            className="shrink-0 text-2xl leading-none text-foreground short-landscape:text-lg"
+          >
+            {arabicName}
+          </p>
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onToggleFavorite}
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+            className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-secondary"
             aria-label={isFavorited ? t('removeFavorite') : t('addFavorite')}
+            aria-pressed={isFavorited}
           >
             <Heart
-              size={24}
+              size={22}
+              aria-hidden="true"
               className={`${
                 isFavorited ? 'fill-red-500 text-red-500' : 'text-muted-foreground'
               }`}
@@ -79,7 +77,7 @@ export function SurahDetailHeader({
           </motion.button>
         </div>
 
-        <div className="flex items-center gap-4 flex-wrap short-landscape:gap-2 short-landscape:mt-1">
+        <div className="flex items-center gap-4 flex-wrap pl-11 short-landscape:hidden">
           <span className="text-sm text-muted-foreground">
             {ayahCount} <LocaleText pair={COMMON_LABEL_PAIRS.ayahs} />
           </span>

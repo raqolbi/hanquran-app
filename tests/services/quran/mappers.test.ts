@@ -36,6 +36,12 @@ describe('surah mappers — locale', () => {
     });
   });
 
+  it('nama Latin: ejaan Indonesia untuk id, Tanzil untuk en', () => {
+    expect(mapSurahToSummary(sampleSurah, 'id').englishName).toBe('Al-Fatihah');
+    expect(mapSurahToSummary(sampleSurah, 'en').englishName).toBe('Al-Faatiha');
+    expect(mapSurahToSummary(sampleSurah, 'id').latinNames).toEqual({ id: 'Al-Fatihah', en: 'Al-Faatiha' });
+  });
+
   it('mengembalikan arti Inggris untuk locale en', () => {
     expect(getSurahMeaning(sampleSurah, 'en')).toBe('The Opening');
     expect(mapSurahToSummary(sampleSurah, 'en').meaning).toBe('The Opening');

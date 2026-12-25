@@ -1,5 +1,7 @@
 'use client';
 
+import { Check, Crosshair } from 'lucide-react';
+
 import { LocaleText } from '@/components/shared/locale-text';
 import { getLocalePair } from '@/lib/locale-text';
 import { cn } from '@/lib/utils';
@@ -35,14 +37,13 @@ function ReadingToggle({ checked, label, onClick }: ReadingToggleProps) {
       className={cn(
         'flex flex-1 min-h-11 short-landscape:min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-2 text-sm font-medium transition-all duration-200 short-landscape:text-xs short-landscape:py-1.5',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        // Nyala = hijau penuh + centang; mati = garis netral.
         checked
-          ? 'border border-primary bg-primary/10 text-foreground'
-          : 'border border-border bg-secondary text-foreground hover:border-primary/40',
+          ? 'border border-primary bg-primary text-primary-foreground'
+          : 'border border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground',
       )}
     >
-      <span aria-hidden className="text-xs leading-none">
-        {checked ? '✓' : '○'}
-      </span>
+      {checked && <Check className="size-4 shrink-0" aria-hidden="true" />}
       <span className="truncate">{label}</span>
     </button>
   );
@@ -84,13 +85,11 @@ export function VerseDisplayControls({
           onClick={onFocusMode}
           className={cn(
             'flex flex-1 min-h-11 short-landscape:min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium transition-all duration-200 short-landscape:text-xs short-landscape:py-1.5',
-            'border border-border bg-secondary text-foreground hover:border-primary/50',
+            'border border-border bg-background text-foreground hover:border-primary/50',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           )}
         >
-          <span aria-hidden className="text-base leading-none">
-            🎯
-          </span>
+          <Crosshair className="size-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="truncate">
             <LocaleText pair={FOCUS_LABEL} />
           </span>

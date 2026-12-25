@@ -1,12 +1,10 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { Heart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NativeAwareLink } from '@/components/native-aware-link';
 import { LocaleText } from '@/components/shared/locale-text';
-import { isAndroidBuild, isNativePlatform } from '@/lib/platform';
 import { COMMON_LABEL_PAIRS, type LocalePair } from '@/lib/locale-text';
 import { routes } from '@/lib/routes';
 
@@ -14,6 +12,8 @@ export interface SurahCardProps {
   number: number;
   arabicName: string;
   englishName: string;
+  /** Nama Latin `id` (ejaan Indonesia) + `en` (Tanzil) untuk paint pertama. */
+  latinNames?: LocalePair;
   meaning: string;
   /** Arti `id` + `en` untuk paint pertama (docs/21 F8). */
   meaningTranslations?: LocalePair;
@@ -24,10 +24,16 @@ export interface SurahCardProps {
   onClick?: () => void;
 }
 
+/**
+ * Baris surat ringkas: ±72 dp, 7–8 surat per layar HP.
+ * Nomor · nama Latin + arti · jumlah ayat · Makkiyah/Madaniyah dalam satu baris
+ * (dipotong elipsis), nama Arab di kanan, favorit dengan target 44×44.
+ */
 export function SurahCard({
   number,
   arabicName,
   englishName,
+  latinNames,
   meaning,
   meaningTranslations,
   ayahCount,
@@ -37,93 +43,52 @@ export function SurahCard({
 }: SurahCardProps) {
   const t = useTranslations('common');
   const href = routes.surah(number);
-  // Build Android meng-inline NEXT_PUBLIC_HANQURAN_TARGET=android.
-  const useHardNav = isAndroidBuild() || isNativePlatform();
+  const namePair = latinNames ?? ({ id: englishName, en: englishName } satisfies LocalePair);
   const meaningPair =
     meaningTranslations ?? ({ id: meaning, en: meaning } satisfies LocalePair);
 
-  // Struktur: tautan & tombol favorit adalah SAUDARA, bukan bersarang.
-  // `<button>` di dalam `<a>` adalah HTML tidak valid (konten interaktif
-  // bersarang), membuat urutan Tab ganda, dan bisa memicu hydration mismatch.
+  // Tautan & tombol favorit SAUDARA, bukan bersarang (`<button>` di dalam `<a>`
+  // tidak valid, urutan Tab ganda, dan bisa memicu hydration mismatch).
   return (
-    <motion.div
-      whileHover={useHardNav ? undefined : { scale: 1.02, y: -4 }}
-      whileTap={useHardNav ? undefined : { scale: 0.98 }}
-      // Cegah motion menambah `tabIndex=0` (fokus sudah ada di tautan).
-      tabIndex={-1}
-      className="relative rounded-xl bg-white border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300 focus-within:ring-2 focus-within:ring-ring"
-    >
+    <div className="relative rounded-xl border border-border bg-card transition-colors hover:border-primary/30 focus-within:ring-2 focus-within:ring-ring">
       <NativeAwareLink
         href={href}
         prefetch={false}
-        className="block w-full text-left p-5 pr-24 rounded-xl cursor-pointer focus-visible:outline-none"
+        className="flex min-h-[4.5rem] w-full items-center gap-3 rounded-xl py-3 pl-3 pr-14 text-left focus-visible:outline-none"
       >
-        <div className="flex items-start gap-4">
-          <div className="flex-shrink-0">
-            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border border-primary/10">
-              <span className="text-xl font-bold text-primary">{number}</span>
-            </div>
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-baseline gap-2 mb-1">
-              <h3 className="text-lg font-bold text-foreground">{englishName}</h3>
-              <span className="text-sm text-muted-foreground">{arabicName}</span>
-            </div>
-            <p className="text-sm text-muted-foreground mb-2">
-              <LocaleText pair={meaningPair} />
-            </p>
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="text-xs px-2.5 py-1 rounded-full bg-accent/10 text-accent-foreground font-medium">
-                {ayahCount} <LocaleText pair={COMMON_LABEL_PAIRS.ayahs} />
-              </span>
-              <span className="text-xs px-2.5 py-1 rounded-full border border-border text-muted-foreground">
-                <LocaleText
-                  pair={
-                    type === 'Meccan'
-                      ? COMMON_LABEL_PAIRS.meccan
-                      : COMMON_LABEL_PAIRS.medinan
-                  }
-                />
-              </span>
-            </div>
-          </div>
-        </div>
-        <svg
-          aria-hidden="true"
-          className="absolute right-5 top-6 w-5 h-5 text-muted-foreground"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-gradient-to-br from-primary/15 to-accent/15 text-sm font-bold tabular-nums text-primary">
+          {number}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-semibold text-foreground">
+            <LocaleText pair={namePair} />
+          </span>
+          <span className="block truncate text-xs text-muted-foreground">
+            <LocaleText pair={meaningPair} /> · {ayahCount} <LocaleText pair={COMMON_LABEL_PAIRS.ayahs} /> ·{' '}
+            <LocaleText pair={type === 'Meccan' ? COMMON_LABEL_PAIRS.meccan : COMMON_LABEL_PAIRS.medinan} />
+          </span>
+        </span>
+        <span lang="ar" dir="rtl" className="shrink-0 text-xl leading-none text-foreground">
+          {arabicName}
+        </span>
       </NativeAwareLink>
 
-      <motion.button
+      <button
         type="button"
-        whileTap={{ scale: 0.9 }}
         onClick={(e) => {
           e.stopPropagation();
           onToggleFavorite?.();
         }}
-        className="absolute right-11 top-5 p-1.5 hover:bg-secondary rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute right-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-lg transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={isFavorited ? t('removeFavorite') : t('addFavorite')}
+        aria-pressed={isFavorited}
       >
         <Heart
           size={20}
           aria-hidden="true"
-          className={`transition-all ${
-            isFavorited
-              ? 'fill-red-500 text-red-500'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
+          className={isFavorited ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}
         />
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 }
