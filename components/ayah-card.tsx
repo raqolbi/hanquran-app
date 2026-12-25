@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 
+import { AyahShareActions } from '@/components/ayah-share-actions';
 import { useArabicTextSize } from '@/hooks/use-arabic-text-size';
 import { getAyahElementId } from '@/lib/auto-follow-playback';
 import {
@@ -32,6 +33,8 @@ interface AyahCardProps {
   wordTiming?: { surahId: number; reciterId: string; enabled: boolean };
   /** Gestur Ulang Kata — hanya untuk ayat aktif (docs/38). */
   wordLoop?: WordLoopHandlers;
+  /** Tombol Salin & Bagikan di ayat aktif (`docs/66` §4). */
+  share?: { surahId: number; surahName: string };
   showTransliteration?: boolean;
   showTranslation?: boolean;
   onClick?: () => void;
@@ -49,6 +52,7 @@ export function AyahCard({
   showTransliteration = false,
   showTranslation = false,
   wordLoop,
+  share,
   onClick,
 }: AyahCardProps) {
   // Ayat aktif tidak perlu dipilih lagi — dan kata di dalamnya bisa menjadi
@@ -105,6 +109,15 @@ export function AyahCard({
         <span className="text-sm font-medium text-muted-foreground">
           {t('ayahLabel', { number })}
         </span>
+        {isActive && share ? (
+          <AyahShareActions
+            arabic={arabic}
+            translation={translation}
+            surahId={share.surahId}
+            surahName={share.surahName}
+            ayah={number}
+          />
+        ) : null}
       </div>
 
       <div className="space-y-4">

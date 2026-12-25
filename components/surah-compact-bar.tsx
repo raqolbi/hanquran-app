@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Target } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Target } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NativeAwareLink } from '@/components/native-aware-link';
@@ -17,14 +17,18 @@ import { cn } from '@/lib/utils';
 export function SurahCompactBar({
   surahName,
   activeAyah,
+  onJump,
   onFocusMode,
 }: {
   surahName: string;
   activeAyah: number;
+  /** Membuka lembar "Ke ayat" (`docs/66` §2.2). */
+  onJump: () => void;
   onFocusMode: () => void;
 }) {
   const t = useTranslations('surah');
   const tCommon = useTranslations('common');
+  const tJump = useTranslations('jump');
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -60,13 +64,21 @@ export function SurahCompactBar({
         >
           <ArrowLeft size={20} className="text-foreground" />
         </NativeAwareLink>
-        <p className="min-w-0 flex-1 truncate">
-          <span className="font-semibold text-foreground">{surahName}</span>
-          <span className="text-sm text-muted-foreground">
-            {' · '}
-            {t('compactAyah', { n: activeAyah })}
+        <button
+          type="button"
+          onClick={onJump}
+          className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="truncate">
+            <span className="font-semibold text-foreground">{surahName}</span>
+            <span className="text-sm text-muted-foreground">
+              {' · '}
+              {t('compactAyah', { n: activeAyah })}
+            </span>
           </span>
-        </p>
+          <ChevronDown size={16} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="sr-only">{tJump('open')}</span>
+        </button>
         <button
           type="button"
           onClick={onFocusMode}

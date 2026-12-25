@@ -68,12 +68,13 @@ export function resolvePublicText(
 
 /**
  * Kredit pembuat & organisasi. Bisa diganti lewat env saat build
- * (lihat `.env.example`) — dipakai Gerbang Threads dan footer Beranda.
+ * (lihat `.env.example`) — dipakai ajakan & footer Beranda, dan Pengaturan.
  * Nilai `''` berarti elemen terkait TIDAK dirender:
- * - `APP_AUTHOR_THREADS_URL` kosong → tautan Threads footer & Gerbang Threads hilang.
+ * - `APP_AUTHOR_THREADS_URL` kosong → tautan Threads footer & ajakan Threads hilang.
  * - `APP_AUTHOR_X_URL` kosong → tautan X footer hilang.
  * - `APP_AUTHOR_NAME` kosong → baris "Dibuat oleh" hilang.
  * - `QOLCORE_URL` kosong → baris organisasi hilang.
+ * - `ANDROID_APP_URL` kosong → semua info aplikasi Android hilang (`docs/66` §6.4).
  */
 export const APP_AUTHOR_NAME = resolvePublicText(
   process.env.NEXT_PUBLIC_AUTHOR_NAME,
@@ -89,7 +90,7 @@ export const APP_AUTHOR_X_URL = resolvePublicUrl(
 );
 
 /**
- * Handle Threads untuk teks gerbang (`@nama`), diambil dari path URL
+ * Handle Threads untuk teks ajakan (`@nama`), diambil dari path URL
  * Threads. Bila URL tidak berbentuk `/@nama`, pakai nama pembuat; bila
  * nama juga kosong, pakai "HanQuran".
  */
@@ -112,6 +113,11 @@ export const APP_AUTHOR_THREADS_HANDLE = deriveThreadsHandle(
 export const QOLCORE_URL = resolvePublicUrl(
   process.env.NEXT_PUBLIC_ORGANIZATION_URL,
   'https://qolcore.com',
+);
+/** Halaman aplikasi Android HanQuran (gratis diunduh; Pro opsional). */
+export const ANDROID_APP_URL = resolvePublicUrl(
+  process.env.NEXT_PUBLIC_ANDROID_APP_URL,
+  'https://store.qolcore.com/p/?s=hanquran',
 );
 
 const LICENSE_FILE = 'LICENSE';

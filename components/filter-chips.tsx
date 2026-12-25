@@ -13,6 +13,7 @@ interface FilterChipsProps {
 const FILTER_OPTIONS = [
   { id: 'all', label: getLocalePair('common', 'all') },
   { id: 'favorites', label: getLocalePair('common', 'favorites') },
+  { id: 'juz', label: getLocalePair('jump', 'juz') },
 ];
 
 export function FilterChips({ onFilterChange }: FilterChipsProps) {

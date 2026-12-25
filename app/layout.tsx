@@ -8,7 +8,6 @@ import { buildAppLocaleInitScript } from '@/lib/app-locale'
 import { buildWebSiteSchema } from '@/lib/schema-org'
 import { isAndroidBuild } from '@/lib/platform'
 import { SITE_URL } from '@/lib/site-url'
-import { buildThreadsGateInitScript } from '@/lib/threads-gate'
 
 import './globals.css'
 
@@ -64,8 +63,6 @@ export const viewport: Viewport = {
 
 const PWA_LAUNCH_SCRIPT = `(function(){try{var m=window.matchMedia("(display-mode: standalone)");var s=m&&m.matches;var n=window.navigator;var i=n&&n.standalone;if(s||i)document.documentElement.classList.add("pwa-launching")}catch(e){}})();`;
 
-const THREADS_GATE_SCRIPT = buildThreadsGateInitScript();
-
 // Skrip locale pra-paint (docs/21 §5.6): menetapkan `<html lang>` +
 // `data-app-locale` dari cache localStorage sebelum paint, sehingga teks
 // bilingual & terjemahan tidak berkedip `id` untuk pengguna `en`.
@@ -88,11 +85,6 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: APP_LOCALE_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: PWA_LAUNCH_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THREADS_GATE_SCRIPT }} />
-        <noscript>
-          {/* Tanpa JS gate tidak bisa ditutup — jangan blokir konten. */}
-          <style>{`[data-threads-gate-overlay]{display:none!important}`}</style>
-        </noscript>
         <link rel="preload" href="/branding/logo-with-text.png" as="image" />
         <link rel="prefetch" href="/offline.html" as="document" />
       </head>

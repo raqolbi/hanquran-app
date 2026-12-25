@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 
 import { Logo } from '@/components/shared/Logo';
 import {
+  ANDROID_APP_URL,
   APP_AUTHOR_NAME,
   APP_AUTHOR_THREADS_URL,
   APP_AUTHOR_X_URL,
@@ -82,6 +83,18 @@ export function HomeFooter() {
                 ))}
               </div>
             </nav>
+          ) : null}
+
+          {ANDROID_APP_URL ? (
+            <a
+              href={ANDROID_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-xs ${linkClassName}`}
+            >
+              {t('androidApp')}
+              <span className="sr-only">{tAbout('opensInNewTab')}</span>
+            </a>
           ) : null}
 
           {QOLCORE_URL ? (

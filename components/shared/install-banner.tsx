@@ -15,9 +15,18 @@ const INSTALL_IOS_HINT = getLocalePair('pwa', 'installIOSHint');
 const INSTALL_ACTION = getLocalePair('pwa', 'installAction');
 
 export function InstallBanner() {
+  return <InstallBannerView {...useInstallPrompt()} />;
+}
+
+/** Tampilan saja; Beranda memakainya lewat `HomeInvites` (`docs/66` §6.3). */
+export function InstallBannerView({
+  showBanner,
+  canNativePrompt,
+  isIosHint,
+  promptInstall,
+  dismissBanner,
+}: ReturnType<typeof useInstallPrompt>) {
   const t = useTranslations('pwa');
-  const { showBanner, canNativePrompt, isIosHint, promptInstall, dismissBanner } =
-    useInstallPrompt();
 
   if (!showBanner) {
     return null;

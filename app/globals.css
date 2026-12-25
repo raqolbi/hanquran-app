@@ -170,16 +170,6 @@
 }
 
 /*
- * Threads Gate (docs/34 §14): overlay ikut di-SSR agar LCP tidak menunggu
- * hidrasi. Skrip inline di `app/layout.tsx` menandai <html> bila gate sudah
- * selesai, sehingga overlay disembunyikan sebelum paint pertama.
- * Ditulis di luar `@layer` agar menang atas utility `flex`.
- */
-html[data-threads-gate-completed='true'] [data-threads-gate-overlay] {
-  display: none !important;
-}
-
-/*
  * Locale swap pra-paint (docs/21 §5.6, F8). Skrip inline di `app/layout.tsx`
  * menetapkan `data-app-locale` dari cache sebelum paint. Tanpa atribut
  * (SSR / JS mati) teks `id` yang tampil, sesuai HTML server.

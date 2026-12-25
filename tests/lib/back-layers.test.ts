@@ -33,8 +33,8 @@ describe('back-layers', () => {
     expect(onDocument).toHaveBeenCalledWith('Escape');
   });
 
-  it('gerbang wajib tanpa data-open (Threads) tidak ditutup', () => {
-    document.body.innerHTML = '<div role="dialog" aria-modal="true" data-threads-gate-overlay></div>';
+  it('lapisan wajib tanpa data-open tidak ditutup', () => {
+    document.body.innerHTML = '<div role="dialog" aria-modal="true"></div>';
     expect(closeTopBackLayer()).toBe(false);
   });
 });

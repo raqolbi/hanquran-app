@@ -59,7 +59,8 @@
       "fromQolcore": "Sebuah karya dari <company>Qolcore</company>",
       "threads": "Threads",
       "x": "X",
-      "socialAriaLabel": "Media sosial pembuat"
+      "socialAriaLabel": "Media sosial pembuat",
+      "androidApp": "Aplikasi Android"
     }
   },
   "surah": {
@@ -77,6 +78,31 @@
     "compactAyah": "Ayat aktif {n}",
     "compactFocus": "Mode Fokus"
   },
+  "jump": {
+    "open": "Ke ayat",
+    "title": "Ke ayat",
+    "description": "{surah} · ayat 1 sampai {total}",
+    "inputLabel": "Nomor ayat",
+    "rangeHint": "Isi angka 1 sampai {total}",
+    "submit": "Buka ayat",
+    "juz": "Juz",
+    "juzStart": "Juz {juz} mulai di ayat {ayah}",
+    "juzLabel": "Juz {juz}",
+    "juzFrom": "Mulai {surah} ayat {ayah}",
+    "openAyah": "Buka {surah} ayat {ayah}",
+    "openJuz": "Buka Juz {juz}",
+    "ayahOf": "Ayat {ayah} dari {total}"
+  },
+  "share": {
+    "copy": "Salin ayat",
+    "copyAria": "Salin ayat {ayah}",
+    "share": "Bagikan ayat",
+    "shareAria": "Bagikan ayat {ayah}",
+    "copied": "Ayat disalin.",
+    "copyFailed": "Ayat gagal disalin. Coba lagi.",
+    "shareFailed": "Menu bagikan tidak bisa dibuka. Coba salin ayatnya.",
+    "reference": "QS. {surah}: {ayah}"
+  },
   "audio": {
     "offlineUnavailableToast": "Audio tidak tersedia offline. Simpan surat ini saat online untuk mendengarkan tanpa internet.",
     "playbackRateAriaLabel": "Kecepatan putar: {rate}",
@@ -84,7 +110,11 @@
     "playbackRateSlow": "Lambat",
     "playbackRateNormal": "Normal",
     "playbackRateFast": "Cepat",
-    "playbackRateVeryFast": "Sangat cepat"
+    "playbackRateVeryFast": "Sangat cepat",
+    "murotalToggle": "Mode Murotal",
+    "murotalOnToast": "Mode Murotal nyala. Tilawah lanjut ke ayat dan surat berikutnya.",
+    "murotalOnInfiniteToast": "Mode Murotal nyala, tetapi pengulangan tanpa batas masih aktif, jadi ayat belum berpindah.",
+    "murotalOffToast": "Mode Murotal mati."
   },
   "focus": {
     "exit": "Keluar",
@@ -167,6 +197,10 @@
     "storage": {
       "unavailableTitle": "Data tidak dapat disimpan",
       "unavailableBody": "Browser ini tidak mengizinkan penyimpanan data (mungkin mode privat atau penyimpanan diblokir). Favorit, posisi baca, dan pengaturan hanya berlaku sampai halaman ditutup."
+    },
+    "androidApp": {
+      "title": "Aplikasi Android HanQuran",
+      "description": "Gratis diunduh, dengan HanQuran Pro opsional"
     }
   },
   "about": {
@@ -226,6 +260,10 @@
         "wordTimings": {
           "label": "Waktu per kata (sorot kata)",
           "source": "quran-align oleh Collin Fair — lisensi CC BY 4.0 (data diolah ulang)"
+        },
+        "quranMetadata": {
+          "label": "Batas juz",
+          "source": "Tanzil Quran Metadata — lisensi CC BY 3.0"
         }
       }
     },
@@ -273,12 +311,18 @@
     "installIOSHint": "Di Safari: ketuk Bagikan lalu pilih \"Tambahkan ke Layar Utama\".",
     "installAriaLabel": "Saran instal aplikasi HanQuran"
   },
-  "threadsGate": {
-    "title": "Dukung HanQuran",
-    "body": "Ikuti {handle} di Threads untuk melanjutkan ke HanQuran.",
-    "openThreads": "Buka Threads",
-    "continue": "Lanjut",
-    "openFailedHint": "Jika Threads tidak terbuka, ketuk Lanjut."
+  "invites": {
+    "dismiss": "Tutup",
+    "androidApp": {
+      "title": "HanQuran untuk Android",
+      "body": "Gratis diunduh. Ada rencana hafalan, tes, dan jadwal murajaah untuk Juz 30. Pro membuka semua juz, sekali bayar.",
+      "action": "Lihat aplikasinya"
+    },
+    "threads": {
+      "title": "Ikuti kabar HanQuran",
+      "body": "Info fitur baru ada di Threads {handle}.",
+      "action": "Buka Threads"
+    }
   },
   "wordLoop": {
     "wordAriaLabel": "ulang kata ke-{number}",
@@ -304,6 +348,14 @@
     "navLink": "Cara Pakai",
     "intro": "Ringkasan fitur hafalan HanQuran dan cara memakainya.",
     "sections": {
+      "navigate": {
+        "title": "Lompat ke Ayat & Juz",
+        "items": [
+          "Ketuk Ke ayat di halaman surat, atau nama surat di bilah atas saat menggulir, lalu isi nomor ayat.",
+          "Di kolom cari Beranda, ketik 2:255, baqarah 255, atau juz 30.",
+          "Pilih filter Juz di Beranda untuk melihat awal 30 juz."
+        ]
+      },
       "repeat": {
         "title": "Pengulangan",
         "items": [
@@ -339,7 +391,8 @@
       "murotal": {
         "title": "Mode Murotal",
         "items": [
-          "Nyalakan di Pengaturan → Pemutaran agar tilawah berlanjut ke ayat dan surat berikutnya sampai dihentikan."
+          "Ketuk ikon daftar putar di sebelah kecepatan pada pemutar audio, atau nyalakan di Pengaturan → Pemutaran.",
+          "Tilawah berlanjut ke ayat dan surat berikutnya sampai dihentikan."
         ]
       },
       "focus": {
@@ -347,6 +400,13 @@
         "items": [
           "Ketuk tombol Fokus di halaman surat untuk menampilkan satu ayat per layar.",
           "Gunakan ⏮ / ⏭ untuk berpindah ayat; pengulangan, sorot kata, dan Ulang Kata tetap tersedia."
+        ]
+      },
+      "share": {
+        "title": "Salin & Bagikan Ayat",
+        "items": [
+          "Ketuk ayat untuk mengaktifkannya, lalu ketuk ikon salin atau bagikan di kanan atas kartu.",
+          "Teks berisi ayat, terjemahan, rujukan surat, dan tautan ke ayat itu."
         ]
       },
       "continue": {

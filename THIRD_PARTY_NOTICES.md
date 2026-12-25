@@ -42,6 +42,7 @@ Data asli tidak diubah isinya selain hal di atas. Kode alat quran-align sendiri 
 |---|---|
 | Sumber | Tanzil Project — https://tanzil.net/ (teks Utsmani) |
 | Ketentuan | Sesuai ketentuan Tanzil: teks tidak diubah, sumber disebutkan dan ditautkan |
+| Batas juz | Tanzil Quran Metadata 1.0 — https://tanzil.net/docs/quran_metadata, © 2008-2009 Tanzil.info, CC BY 3.0. Dipakai di `lib/quran-meta/juz-starts.ts`: hanya awal juz yang diambil |
 | Lokasi | Diolah ke `public/data/quran/*.json` lewat [HanQuran Data Generator](https://github.com/raqolbi/hanquran-data-generator) |
 
 ## 4. Transliterasi — eQuran.id

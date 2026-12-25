@@ -1,13 +1,15 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowLeft, Heart } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Heart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NativeAwareLink } from '@/components/native-aware-link';
 import { LocaleText } from '@/components/shared/locale-text';
-import { COMMON_LABEL_PAIRS } from '@/lib/locale-text';
+import { COMMON_LABEL_PAIRS, getLocalePair } from '@/lib/locale-text';
 import { routes } from '@/lib/routes';
+
+const JUMP_LABEL = getLocalePair('jump', 'open');
 
 interface SurahDetailHeaderProps {
   surahName: string;
@@ -17,6 +19,8 @@ interface SurahDetailHeaderProps {
   isFavorited?: boolean;
   isOfflineReady?: boolean;
   onToggleFavorite?: () => void;
+  /** Membuka lembar "Ke ayat" (`docs/66` §2.2). */
+  onJump?: () => void;
 }
 
 export function SurahDetailHeader({
@@ -27,6 +31,7 @@ export function SurahDetailHeader({
   isFavorited = false,
   isOfflineReady = false,
   onToggleFavorite,
+  onJump,
 }: SurahDetailHeaderProps) {
   const t = useTranslations('common');
 
@@ -102,6 +107,16 @@ export function SurahDetailHeader({
               </div>
             </>
           )}
+          {onJump ? (
+            <button
+              type="button"
+              onClick={onJump}
+              className="relative ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors before:absolute before:-inset-1.5 before:content-[''] hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <LocaleText pair={JUMP_LABEL} />
+              <ChevronDown size={16} className="text-muted-foreground" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
       </div>
     </motion.div>

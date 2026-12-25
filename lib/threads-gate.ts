@@ -1,14 +1,9 @@
-/** Delay gimmick sebelum tombol Lanjut aktif — spek `docs/34`. */
-export const THREADS_GATE_CONTINUE_DELAY_MS = 5000;
-
-export const THREADS_GATE_STORAGE_KEY = 'hanquran:threads-gate-completed';
-
 /**
- * Penanda pra-paint di `<html>` untuk pengguna yang sudah menyelesaikan gate.
- * Skrip inline di `app/layout.tsx` menyetelnya sebelum paint, CSS
- * `app/globals.css` menyembunyikan overlay SSR agar tidak berkedip (docs/34 §14).
+ * Catatan "ajakan Threads sudah selesai". Dulu dipakai gerbang saat pertama
+ * membuka aplikasi (`docs/34`), kini kartu di Beranda (`docs/66` §5). Kuncinya
+ * tetap sama supaya pengguna lama tidak diajak dua kali.
  */
-export const THREADS_GATE_COMPLETED_ATTRIBUTE = 'data-threads-gate-completed';
+export const THREADS_GATE_STORAGE_KEY = 'hanquran:threads-gate-completed';
 
 interface CompletedRecord {
   completedAt: number;
@@ -23,7 +18,7 @@ function isCompletedRecord(value: unknown): value is CompletedRecord {
   return typeof completedAt === 'number' && Number.isFinite(completedAt);
 }
 
-/** True jika overlay sudah diselesaikan di origin ini. */
+/** True jika ajakan Threads sudah dibuka atau ditutup di origin ini. */
 export function isThreadsGateCompleted(): boolean {
   if (typeof window === 'undefined') {
     return false;
@@ -41,11 +36,7 @@ export function isThreadsGateCompleted(): boolean {
   }
 }
 
-/**
- * Simpan status selesai. Mengembalikan `false` bila storage tidak tersedia
- * (mode privat / diblokir / kuota penuh) — pemanggil tetap harus menutup
- * overlay agar pengguna tidak terkunci.
- */
+/** Simpan status selesai. `false` bila storage tidak tersedia. */
 export function completeThreadsGate(now = Date.now()): boolean {
   if (typeof window === 'undefined') {
     return false;
@@ -74,23 +65,4 @@ export function clearThreadsGateCompletion(): void {
   } catch {
     // Storage tidak tersedia — tidak ada yang perlu dihapus.
   }
-}
-
-/**
- * Skrip pra-paint: jika flag completed valid, tandai `<html>` supaya overlay
- * yang sudah ada di HTML awal disembunyikan sebelum paint pertama.
- * Hanya membaca localStorage — tidak menulis, tidak menyentuh data pengguna.
- */
-export function buildThreadsGateInitScript(): string {
-  const key = JSON.stringify(THREADS_GATE_STORAGE_KEY);
-  const attribute = JSON.stringify(THREADS_GATE_COMPLETED_ATTRIBUTE);
-
-  return `(function(){try{var r=window.localStorage.getItem(${key});if(!r)return;var v=JSON.parse(r);if(v&&typeof v.completedAt==="number"&&isFinite(v.completedAt)){document.documentElement.setAttribute(${attribute},"true")}}catch(e){}})();`;
-}
-
-export function isThreadsGateContinueReady(
-  clickedAt: number,
-  now = Date.now(),
-): boolean {
-  return now - clickedAt >= THREADS_GATE_CONTINUE_DELAY_MS;
 }

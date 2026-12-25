@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { Play, Pause, SkipBack, SkipForward } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { MurotalToggle } from '@/components/murotal-toggle';
 import { PlaybackRateSelect } from '@/components/playback-rate-select';
 import { useAudio } from '@/hooks/use-audio';
 import { usePreferredReciterId } from '@/hooks/use-preferred-reciter';
@@ -118,6 +119,7 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(
             </div>
             {/* Kecepatan di baris progres — baris transport sudah penuh di HP 360 px. */}
             <PlaybackRateSelect bottomChromeHeight={bottomChromeHeight} />
+            <MurotalToggle />
           </div>
 
           <div className="flex items-center justify-between gap-2 py-0.5 sm:gap-3">

@@ -5,7 +5,9 @@ import { useTranslations } from 'next-intl';
 
 import { Header } from '@/components/header';
 import { ContinueReadingSection } from '@/components/continue-reading';
-import { InstallBanner } from '@/components/shared/install-banner';
+import { HomeInvites } from '@/components/home-invites';
+import { JuzList } from '@/components/juz-list';
+import { VerseLinkRow } from '@/components/verse-link-row';
 import { SearchInput } from '@/components/search-input';
 import { FilterChips } from '@/components/filter-chips';
 import { HomeFooter } from '@/components/home-footer';
@@ -13,6 +15,7 @@ import { LazySurahCard } from '@/components/lazy-surah-card';
 import { DataLoadErrorFallback } from '@/components/shared/ErrorFallback';
 import { useSurahList } from '@/hooks/use-surah-list';
 import { matchesSurahSearch } from '@/lib/surah-search';
+import { parseVerseReference } from '@/lib/verse-reference';
 import type { SurahSummary } from '@/services/quran';
 import { showAppToast } from '@/lib/app-toast';
 import { useUserStore } from '@/stores/userStore';
@@ -31,6 +34,7 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
   const t = useTranslations('errors');
   const tHome = useTranslations('home');
   const tLoading = useTranslations('loading');
+  const tJump = useTranslations('jump');
   const { surahs, loading, error, retry } = useSurahList(initialSurahs);
   const favorites = useUserStore((s) => s.favorites);
   const toggleFavorite = useUserStore((s) => s.toggleFavorite);
@@ -47,8 +51,9 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
     return surahs.filter((surah) => {
       const matchesSearch = matchesSurahSearch(searchQuery, surah);
       const matchesFilter =
-        selectedFilter === 'all' ||
-        (selectedFilter === 'favorites' && favoriteSet.has(surah.number));
+        // Daftar juz hanya tampil tanpa kata kunci; saat mencari, cari semua surat.
+        selectedFilter !== 'favorites' ||
+        favoriteSet.has(surah.number);
       return matchesSearch && matchesFilter;
     });
   }, [surahs, searchQuery, selectedFilter, favoriteSet]);
@@ -57,6 +62,15 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
     ...surah,
     isFavorited: favoriteSet.has(surah.number),
   }));
+
+  const reference = useMemo(
+    () => parseVerseReference(searchQuery, surahs),
+    [searchQuery, surahs],
+  );
+  const referenceSurah = reference
+    ? surahs.find((surah) => surah.number === reference.surahId)
+    : undefined;
+  const showJuzList = selectedFilter === 'juz' && !searchQuery.trim();
 
   const emptyMessage =
     selectedFilter === 'favorites' && !searchQuery
@@ -74,7 +88,7 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
 
           <ContinueReadingSection surahs={surahs} />
 
-          <InstallBanner />
+          <HomeInvites />
 
           <FilterChips onFilterChange={setSelectedFilter} />
 
@@ -88,8 +102,29 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
               variant="inline"
               showHomeButton={false}
             />
+          ) : showJuzList ? (
+            <JuzList surahs={surahs} />
           ) : (
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+              {reference && referenceSurah ? (
+                <div className="col-span-full">
+                  <VerseLinkRow
+                    surahId={reference.surahId}
+                    ayah={reference.ayah}
+                    leading={reference.juz ?? reference.surahId}
+                    title={
+                      reference.juz
+                        ? tJump('openJuz', { juz: reference.juz })
+                        : tJump('openAyah', { surah: referenceSurah.englishName, ayah: reference.ayah })
+                    }
+                    subtitle={
+                      reference.juz
+                        ? tJump('juzFrom', { surah: referenceSurah.englishName, ayah: reference.ayah })
+                        : tJump('ayahOf', { ayah: reference.ayah, total: referenceSurah.ayahCount })
+                    }
+                  />
+                </div>
+              ) : null}
               {surahsWithFavorites.length > 0 ? (
                 surahsWithFavorites.map((surah) => (
                   <LazySurahCard
@@ -110,7 +145,7 @@ export function HomeClient({ initialSurahs }: HomeClientProps) {
                     }
                   />
                 ))
-              ) : (
+              ) : reference ? null : (
                 <div className="col-span-full flex flex-col items-center justify-center py-12 text-center">
                   <svg
                     className="w-12 h-12 text-muted-foreground mb-4"

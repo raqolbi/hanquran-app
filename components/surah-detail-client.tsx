@@ -15,6 +15,7 @@ import { WordLoopHint } from '@/components/word-loop-hint';
 import { WordLoopStatus } from '@/components/word-loop-status';
 import { AyahCard } from '@/components/ayah-card';
 import { AudioPlayer } from '@/components/audio-player';
+import { JumpToAyahSheet } from '@/components/jump-to-ayah-sheet';
 import { RepeatSelector } from '@/components/repeat-selector';
 import { RepeatSettingsDialog } from '@/components/repeat-settings-dialog';
 import { StartAyahSync } from '@/components/start-ayah-sync';
@@ -118,6 +119,7 @@ function SurahDetailView({
   } = useReadingDisplay();
   const [activeAyah, setActiveAyah] = useState(1);
   const [repeatSettingsOpen, setRepeatSettingsOpen] = useState(false);
+  const [jumpOpen, setJumpOpen] = useState(false);
   const [quranCompleteNotice, setQuranCompleteNotice] = useState(false);
 
   const isFavorited = useUserStore((s) => s.favorites.includes(surah.number));
@@ -213,6 +215,20 @@ function SurahDetailView({
     [surah.ayahs.length],
   );
 
+  /** Pilih ayat: ketuk kartu, atau lewat lembar "Ke ayat". */
+  const selectAyah = (ayah: number) => {
+    if (ayah !== activeAyah && isPlaying) {
+      pause();
+    }
+    setEngaged(true);
+    setActiveAyah(ayah);
+  };
+
+  const handleJump = (ayah: number) => {
+    selectAyah(ayah);
+    scrollToAyahAfterPaint(ayah, readingBottomInset);
+  };
+
   useEffect(() => {
     prefetchNextAyah();
   }, [prefetchNextAyah]);
@@ -231,6 +247,7 @@ function SurahDetailView({
           type={surah.type}
           isFavorited={isFavorited}
           isOfflineReady={isOfflineReady}
+          onJump={() => setJumpOpen(true)}
           onToggleFavorite={() =>
             toggleFavorite(surah.number, { ayahNumber: activeAyah }).catch(() =>
               showAppToast(tErrors('saveFavoriteFailed')),
@@ -262,6 +279,7 @@ function SurahDetailView({
       <SurahCompactBar
         surahName={surah.englishName}
         activeAyah={activeAyah}
+        onJump={() => setJumpOpen(true)}
         onFocusMode={() =>
           navigateApp(routes.focus(surahIdParam, activeAyah), (href) =>
             router.push(href),
@@ -293,13 +311,8 @@ function SurahDetailView({
               wordLoop={activeAyah === ayah.number ? wordLoop : undefined}
               showTransliteration={showTransliteration}
               showTranslation={showTranslation}
-              onClick={() => {
-                if (ayah.number !== activeAyah && isPlaying) {
-                  pause();
-                }
-                setEngaged(true);
-                setActiveAyah(ayah.number);
-              }}
+              share={{ surahId: surah.number, surahName: surah.englishName }}
+              onClick={() => selectAyah(ayah.number)}
             />
           ))}
           <SurahDetailScrollSpacer height={readingBottomInset} />
@@ -347,6 +360,15 @@ function SurahDetailView({
           {tPlayback('quranComplete')}
         </p>
       ) : null}
+
+      <JumpToAyahSheet
+        open={jumpOpen}
+        onOpenChange={setJumpOpen}
+        surahId={surah.number}
+        surahName={surah.englishName}
+        totalAyahs={surah.ayahs.length}
+        onJump={handleJump}
+      />
 
       <RepeatSettingsDialog
         open={repeatSettingsOpen}

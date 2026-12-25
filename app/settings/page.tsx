@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
-import { ArrowLeft, ChevronRight, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ExternalLink, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import {
@@ -21,6 +21,7 @@ import { useUserStore } from '@/stores/userStore';
 import { selectBadgeVariant, useOfflineStore } from '@/stores/offlineStore';
 import { normalizeReciterId } from '@/lib/reciter-preference';
 import { trackMurotalEnabled } from '@/lib/analytics';
+import { ANDROID_APP_URL } from '@/lib/app-about';
 import type { AppLocale } from '@/types';
 
 import { Logo } from '@/components/shared/Logo';
@@ -457,6 +458,23 @@ export default function SettingsPage() {
             <span>{tHelp('navLink')}</span>
             <ChevronRight size={20} className="text-muted-foreground" aria-hidden />
           </NativeAwareLink>
+          {ANDROID_APP_URL ? (
+            <a
+              href={ANDROID_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>
+                <span className="block">{t('androidApp.title')}</span>
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {t('androidApp.description')}
+                </span>
+              </span>
+              <ExternalLink size={18} className="shrink-0 text-muted-foreground" aria-hidden />
+              <span className="sr-only">{tAbout('credits.opensInNewTab')}</span>
+            </a>
+          ) : null}
           <NativeAwareLink
             href={routes.settingsAbout()}
             className="flex h-14 w-full items-center justify-between rounded-2xl border border-border bg-white px-4 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

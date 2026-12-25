@@ -3,8 +3,8 @@
  *
  * Dialog, drawer, menu, dan select memakai Base UI: popup yang terbuka diberi atribut
  * `data-open` dan tertutup saat menerima Escape. Jadi Back cukup mengirim Escape ke popup
- * terbuka paling atas, tanpa mengubah tiap dialog. Gerbang wajib
- * (gerbang Threads) memang tidak memakai Base UI dan sengaja tidak ikut tertutup.
+ * terbuka paling atas, tanpa mengubah tiap dialog. Lapisan
+ * wajib yang tidak memakai Base UI sengaja tidak ikut tertutup.
  */
 
 const OPEN_POPUP_SELECTOR = [

@@ -4,7 +4,13 @@
  */
 
 export type AboutDataSourceCredit = {
-  id: 'quranText' | 'quranDataset' | 'transliteration' | 'audioMurottal' | 'wordTimings';
+  id:
+    | 'quranText'
+    | 'quranDataset'
+    | 'transliteration'
+    | 'audioMurottal'
+    | 'wordTimings'
+    | 'quranMetadata';
   labelKey: string;
   sourceKey: string;
   href?: string;
@@ -42,5 +48,12 @@ export const ABOUT_DATA_SOURCE_CREDITS: readonly AboutDataSourceCredit[] = [
     labelKey: 'dataSources.wordTimings.label',
     sourceKey: 'dataSources.wordTimings.source',
     href: 'https://github.com/cpfair/quran-align',
+  },
+  {
+    // Wajib atribusi — batas juz, CC BY 3.0.
+    id: 'quranMetadata',
+    labelKey: 'dataSources.quranMetadata.label',
+    sourceKey: 'dataSources.quranMetadata.source',
+    href: 'https://tanzil.net/docs/quran_metadata',
   },
 ] as const;

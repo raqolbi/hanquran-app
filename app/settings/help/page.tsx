@@ -9,6 +9,8 @@ import {
   ListMusic,
   Repeat,
   Repeat2,
+  Search,
+  Share2,
   Target,
   WifiOff,
 } from 'lucide-react';
@@ -18,12 +20,14 @@ import { SettingsSubpageHeader } from '@/components/settings-subpage-header';
 
 /** Urutan bagian Cara Pakai — teks di `messages/*.json` → `help.sections`. */
 const HELP_SECTIONS: ReadonlyArray<{ key: string; icon: LucideIcon }> = [
+  { key: 'navigate', icon: Search },
   { key: 'repeat', icon: Repeat },
   { key: 'wordLoop', icon: Repeat2 },
   { key: 'wordHighlight', icon: Highlighter },
   { key: 'speed', icon: Gauge },
   { key: 'murotal', icon: ListMusic },
   { key: 'focus', icon: Target },
+  { key: 'share', icon: Share2 },
   { key: 'continue', icon: BookOpenCheck },
   { key: 'offline', icon: WifiOff },
   { key: 'keyboard', icon: Keyboard },

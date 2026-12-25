@@ -88,6 +88,7 @@ describe('env dikosongkan di UI', () => {
     vi.stubEnv('NEXT_PUBLIC_AUTHOR_X_URL', 'https://x.com/akun');
     vi.stubEnv('NEXT_PUBLIC_AUTHOR_NAME', '');
     vi.stubEnv('NEXT_PUBLIC_ORGANIZATION_URL', '-');
+    vi.stubEnv('NEXT_PUBLIC_ANDROID_APP_URL', '-');
     // `whileInView` di footer butuh IntersectionObserver (tidak ada di jsdom).
     vi.stubGlobal(
       'IntersectionObserver',
@@ -115,22 +116,5 @@ describe('env dikosongkan di UI', () => {
     expect(screen.queryByText('fromQolcore')).toBeNull();
     expect(screen.queryByText('·')).toBeNull();
     cleanup();
-  });
-
-  it('Gerbang Threads tidak tampil bila URL Threads dikosongkan', async () => {
-    vi.stubEnv('NEXT_PUBLIC_AUTHOR_THREADS_URL', '');
-    vi.resetModules();
-    const { renderHook } = await import('@testing-library/react');
-    const { useThreadsGate } = await import('@/hooks/use-threads-gate');
-    const { result } = renderHook(() => useThreadsGate());
-    expect(result.current.showOverlay).toBe(false);
-  });
-
-  it('Gerbang Threads tetap tampil bila env tidak dipasang', async () => {
-    vi.resetModules();
-    const { renderHook } = await import('@testing-library/react');
-    const { useThreadsGate } = await import('@/hooks/use-threads-gate');
-    const { result } = renderHook(() => useThreadsGate());
-    expect(result.current.showOverlay).toBe(true);
   });
 });

@@ -21,10 +21,11 @@ function setChromeBottom(el: HTMLElement, bottom: number) {
 describe('SurahCompactBar', () => {
   it('tersembunyi saat header penuh terlihat, tampil setelah tergulir', async () => {
     const onFocus = vi.fn();
+    const onJump = vi.fn();
     render(
       <>
         <div data-surah-detail-top-chrome data-testid="chrome" />
-        <SurahCompactBar surahName="Al-Mulk" activeAyah={12} onFocusMode={onFocus} />
+        <SurahCompactBar surahName="Al-Mulk" activeAyah={12} onJump={onJump} onFocusMode={onFocus} />
       </>,
     );
     const chrome = screen.getByTestId('chrome');
@@ -40,6 +41,8 @@ describe('SurahCompactBar', () => {
     expect(bar.textContent).toContain('surah.compactAyah:12');
     fireEvent.click(screen.getByLabelText('surah.compactFocus'));
     expect(onFocus).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /jump\.open/ }));
+    expect(onJump).toHaveBeenCalled();
   });
 
   it('zona baca memakai chrome terbawah yang masih terlihat', () => {

@@ -59,7 +59,8 @@
       "fromQolcore": "A work from <company>Qolcore</company>",
       "threads": "Threads",
       "x": "X",
-      "socialAriaLabel": "Creator social media"
+      "socialAriaLabel": "Creator social media",
+      "androidApp": "Android app"
     }
   },
   "surah": {
@@ -77,6 +78,31 @@
     "compactAyah": "Active verse {n}",
     "compactFocus": "Focus mode"
   },
+  "jump": {
+    "open": "Go to verse",
+    "title": "Go to verse",
+    "description": "{surah} · verses 1 to {total}",
+    "inputLabel": "Verse number",
+    "rangeHint": "Enter a number from 1 to {total}",
+    "submit": "Open verse",
+    "juz": "Juz",
+    "juzStart": "Juz {juz} starts at verse {ayah}",
+    "juzLabel": "Juz {juz}",
+    "juzFrom": "Starts at {surah} verse {ayah}",
+    "openAyah": "Open {surah} verse {ayah}",
+    "openJuz": "Open Juz {juz}",
+    "ayahOf": "Verse {ayah} of {total}"
+  },
+  "share": {
+    "copy": "Copy verse",
+    "copyAria": "Copy verse {ayah}",
+    "share": "Share verse",
+    "shareAria": "Share verse {ayah}",
+    "copied": "Verse copied.",
+    "copyFailed": "Could not copy the verse. Try again.",
+    "shareFailed": "The share menu could not be opened. Try copying the verse.",
+    "reference": "Quran {surahId}:{ayah} ({surah})"
+  },
   "audio": {
     "offlineUnavailableToast": "Audio isn't available offline. Save this surah while online to listen without internet.",
     "playbackRateAriaLabel": "Playback speed: {rate}",
@@ -84,7 +110,11 @@
     "playbackRateSlow": "Slow",
     "playbackRateNormal": "Normal",
     "playbackRateFast": "Fast",
-    "playbackRateVeryFast": "Very fast"
+    "playbackRateVeryFast": "Very fast",
+    "murotalToggle": "Murotal Mode",
+    "murotalOnToast": "Murotal Mode is on. Recitation continues to the next verse and surah.",
+    "murotalOnInfiniteToast": "Murotal Mode is on, but unlimited repeat is still active, so the verse will not advance yet.",
+    "murotalOffToast": "Murotal Mode is off."
   },
   "focus": {
     "exit": "Exit",
@@ -167,6 +197,10 @@
     "storage": {
       "unavailableTitle": "Data can’t be saved",
       "unavailableBody": "This browser doesn’t allow storing data (private mode or blocked storage). Favorites, reading position, and settings only last until the page is closed."
+    },
+    "androidApp": {
+      "title": "HanQuran Android app",
+      "description": "Free to download, with optional HanQuran Pro"
     }
   },
   "about": {
@@ -226,6 +260,10 @@
         "wordTimings": {
           "label": "Word timings (word highlight)",
           "source": "quran-align by Collin Fair — CC BY 4.0 license (data reformatted)"
+        },
+        "quranMetadata": {
+          "label": "Juz boundaries",
+          "source": "Tanzil Quran Metadata — CC BY 3.0 license"
         }
       }
     },
@@ -273,12 +311,18 @@
     "installIOSHint": "In Safari: tap Share, then choose \"Add to Home Screen\".",
     "installAriaLabel": "HanQuran install suggestion"
   },
-  "threadsGate": {
-    "title": "Support HanQuran",
-    "body": "Follow {handle} on Threads to continue to HanQuran.",
-    "openThreads": "Open Threads",
-    "continue": "Continue",
-    "openFailedHint": "If Threads doesn’t open, tap Continue."
+  "invites": {
+    "dismiss": "Close",
+    "androidApp": {
+      "title": "HanQuran for Android",
+      "body": "Free to download. Includes memorization plans, tests, and review schedules for Juz 30. Pro opens every juz with a one-time payment.",
+      "action": "See the app"
+    },
+    "threads": {
+      "title": "Follow HanQuran news",
+      "body": "New features are announced on Threads {handle}.",
+      "action": "Open Threads"
+    }
   },
   "wordLoop": {
     "wordAriaLabel": "repeat word {number}",
@@ -304,6 +348,14 @@
     "navLink": "How to Use",
     "intro": "A quick overview of HanQuran's memorization features and how to use them.",
     "sections": {
+      "navigate": {
+        "title": "Go to Verse & Juz",
+        "items": [
+          "Tap Go to verse on a surah page, or the surah name in the top bar while scrolling, then enter a verse number.",
+          "In the Home search box, type 2:255, baqarah 255, or juz 30.",
+          "Choose the Juz filter on Home to see where all 30 juz start."
+        ]
+      },
       "repeat": {
         "title": "Repeat",
         "items": [
@@ -339,7 +391,8 @@
       "murotal": {
         "title": "Murotal Mode",
         "items": [
-          "Turn it on in Settings → Playback so recitation continues to the next verse and surah until you stop."
+          "Tap the playlist icon next to the speed button in the audio player, or turn it on in Settings → Playback.",
+          "Recitation continues to the next verse and surah until you stop it."
         ]
       },
       "focus": {
@@ -347,6 +400,13 @@
         "items": [
           "Tap Focus on a surah page to show one verse per screen.",
           "Use ⏮ / ⏭ to move between verses; repeat, word highlight, and word repeat remain available."
+        ]
+      },
+      "share": {
+        "title": "Copy & Share Verses",
+        "items": [
+          "Tap a verse to make it active, then tap the copy or share icon at the top right of the card.",
+          "The text includes the verse, its translation, the surah reference, and a link to that verse."
         ]
       },
       "continue": {
