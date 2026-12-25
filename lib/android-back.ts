@@ -43,3 +43,11 @@ export function resolveAndroidBackAction(input: {
   }
   return 'go_home';
 }
+
+/** Jendela Back kedua untuk keluar dari Beranda. */
+export const EXIT_CONFIRM_WINDOW_MS = 2000;
+
+/** Back di Beranda: keluar hanya bila Back sebelumnya masih dalam jendela 2 detik. */
+export function shouldExitOnBack(lastBackAt: number | null, now: number): boolean {
+  return lastBackAt !== null && now - lastBackAt >= 0 && now - lastBackAt <= EXIT_CONFIRM_WINDOW_MS;
+}

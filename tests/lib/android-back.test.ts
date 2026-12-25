@@ -4,6 +4,7 @@ import {
   isRootAppPath,
   normalizeAppPathname,
   resolveAndroidBackAction,
+  shouldExitOnBack,
 } from '@/lib/android-back';
 
 describe('normalizeAppPathname', () => {
@@ -51,5 +52,18 @@ describe('resolveAndroidBackAction', () => {
         canGoBack: false,
       }),
     ).toBe('go_home');
+  });
+});
+
+describe('shouldExitOnBack', () => {
+  it('Back pertama tidak keluar; Back kedua dalam 2 detik keluar', () => {
+    expect(shouldExitOnBack(null, 1000)).toBe(false);
+    expect(shouldExitOnBack(1000, 2500)).toBe(true);
+    expect(shouldExitOnBack(1000, 3000)).toBe(true);
+  });
+
+  it('lewat 2 detik atau jam mundur dihitung Back pertama lagi', () => {
+    expect(shouldExitOnBack(1000, 3001)).toBe(false);
+    expect(shouldExitOnBack(5000, 1000)).toBe(false);
   });
 });

@@ -214,7 +214,7 @@ Urutan: splash native/PWA → baca `localStorage` di klien → overlay jika pend
 
 ### 7.7 Back Android
 
-Saat overlay terbuka di Beranda, Back **tetap** `exit_app` seperti sekarang (`lib/android-back.ts`). Overlay tidak menelan Back untuk memaksa pengguna tetap di app.
+Saat overlay terbuka di Beranda, Back **tetap** `exit_app` seperti sekarang (`lib/android-back.ts`; Back 2× dalam 2 detik). Overlay tidak menelan Back untuk memaksa pengguna tetap di app.
 
 Cold start berikutnya: overlay muncul lagi sampai completed.
 

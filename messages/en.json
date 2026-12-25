@@ -1,5 +1,6 @@
 {
   "common": {
+    "pressBackAgain": "Press Back again to exit",
     "back": "Back",
     "cancel": "Cancel",
     "apply": "Apply",

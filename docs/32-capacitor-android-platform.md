@@ -139,7 +139,9 @@ Temuan 18 Nov 2026: di HP Android 15/16 status bar menimpa header Beranda.
   - `body` diberi padding bawah setinggi bilah navigasi.
 - **Ikon status bar:** `lib/status-bar-style.ts` mengatur warna ikon.
   - Bila edge-to-edge aktif (jarak aman atas > 0), ikon terang di Beranda bergradien dan ikon gelap di halaman berlatar putih.
-  - Di Android lama status bar tetap teal dengan ikon terang.
+  - Di Android lama warna status bar mengikuti halaman: Beranda `#0F766E` dengan ikon terang (sama dengan tepi atas header), halaman lain `#FEFDFD` dengan ikon gelap.
+  - `lib/native-shell.ts` tidak memasang warna awal, supaya status bar tidak berkedip hijau saat pindah halaman.
+- **Tombol Back:** dialog, drawer, dan menu yang terbuka ditutup lebih dulu (`lib/back-layers.ts`). Di Beranda, Back pertama menampilkan "Tekan Kembali sekali lagi untuk keluar"; Back kedua dalam 2 detik menutup aplikasi.
 - **Uji:** tata letak disimulasikan di HP Android 10 dengan jarak 36px lewat CDP; dipastikan juga jarak = 0 di Android 10 tanpa simulasi. Uji akhir di perangkat Android 15/16.
 
 ## 4. Verdict Kelayakan
