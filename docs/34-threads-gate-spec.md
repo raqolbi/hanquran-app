@@ -1,7 +1,7 @@
 # 34 — Overlay Gate Threads (sekali, client-side)
 
 **Tanggal:** 17 Agustus 2026  
-**Status:** ✅ Diimplementasi — overlay sekali, Lanjut aktif 5 detik setelah Threads  
+**Status:** ⛔ Digantikan `docs/66` §5 sejak 0.7.0 — overlay dihapus, diganti kartu ajakan di Beranda  
 **Cakupan:** PWA + APK Capacitor  
 **Tujuan:** trik pemasaran sekali pakai, bukan verifikasi follow
 

@@ -62,6 +62,50 @@ Satu atau dua kalimat: apa yang berubah bagi pengguna.
 
 ## Riwayat
 
+### [0.7.0] — YYYY-MM-DD (belum dirilis — isi tanggal saat deploy production)
+
+#### Ringkasan
+
+Ayat mana pun kini bisa dibuka langsung, dan ayat bisa disalin atau dibagikan. Pengguna baru langsung masuk ke Beranda tanpa gerbang Threads. Spesifikasi: `docs/66`.
+
+#### Fitur baru
+
+- **Ke ayat:** buka ayat lewat nomornya dari header atau bilah atas halaman surat, termasuk pintasan awal juz
+- **Cari rujukan:** ketik `2:255`, `baqarah 255`, atau `juz 30` di Beranda
+- **Filter Juz** di Beranda: awal 30 juz
+- **Mode Murotal** bisa dinyalakan langsung dari pemutar audio
+- **Salin & bagikan ayat** beserta terjemahan, rujukan, dan tautannya
+- **Info aplikasi Android HanQuran** di Pengaturan, footer, dan kartu Beranda yang bisa ditutup
+
+#### Perbaikan
+
+- Gerbang Threads saat pertama membuka aplikasi dihapus, diganti kartu kecil yang bisa ditutup
+- Tombol Back Android menutup dialog lebih dulu; di Beranda perlu dua kali Back untuk keluar
+- Status bar Android mengikuti warna halaman dan tidak berkedip hijau
+- Membuka surat tidak lagi memotong judul di bagian atas
+- Nama surat memakai ejaan Indonesia; pencarian menerima kedua ejaan
+- Daftar surat, kartu Lanjutkan Membaca, dan header surat lebih ringkas
+
+#### Catatan penting
+
+- Tidak ada perubahan skema Dexie
+- Plugin Android baru: `@capacitor/share` dan `@capacitor/clipboard`. Jalankan `npm install` lalu `npm run android:sync` sebelum membangun APK
+- Tautan ayat yang dibagikan dari APK butuh `NEXT_PUBLIC_SITE_URL` saat build; tanpa itu teks dibagikan tanpa tautan
+- Env baru `NEXT_PUBLIC_ANDROID_APP_URL`; isi `-` untuk menyembunyikan info aplikasi Android
+
+#### Masalah yang diketahui
+
+- Ulang Kata & audio offline (Range 206) belum diuji di iPhone dan APK Android (`docs/18` P14-4, P15-12)
+- Salin & bagikan ayat belum diuji di APK
+
+#### Uji sebelum rilis
+
+- [x] Unit test penuh (567 test), `npm run typecheck`, `npm run lint`
+- [x] Alur utama diperiksa di browser, lebar 360 px
+- [ ] Kriteria uji `docs/66` §10 di HP
+- [ ] Production deploy
+- [ ] `git tag v0.7.0`
+
 ### [0.6.0] — YYYY-MM-DD (belum dirilis — isi tanggal saat deploy production)
 
 #### Ringkasan
@@ -300,4 +344,4 @@ Baseline MVP HanQuran — aplikasi hafalan Al-Qur'an dengan audio per ayat, repe
 
 ---
 
-<!-- Versi berikutnya: salin Template di atas ke sini, di atas entri 0.6.0 -->
+<!-- Versi berikutnya: salin Template di atas ke sini, di atas entri terbaru -->

@@ -27,7 +27,7 @@ Selama URL produksi belum final, gunakan dokumen ini sebagai sumber kebenaran sa
 | Jenis | Keterangan |
 |-------|------------|
 | Preferensi lokal | Bahasa UI, qari, pengaturan repeat/murotal, favorit, posisi terakhir baca — disimpan **di perangkat** (IndexedDB / penyimpanan app) |
-| Flag UI sekali | Overlay Gate Threads — `localStorage` on-device; bukan data yang dikirim ke server (`docs/34`) |
+| Flag ajakan | Hari pemakaian & ajakan yang ditutup — `localStorage` on-device; tidak dikirim ke server (`docs/66` §6.3) |
 | Cache audio | File tilawah yang Anda unduh atau putar (jika unduh otomatis aktif) — disimpan **di perangkat** |
 | Analytics (hanya PWA web) | Di build web production, page view / event anonim via Vercel Analytics. **Tidak** diaktifkan di APK Capacitor |
 

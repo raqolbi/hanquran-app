@@ -236,6 +236,8 @@ i18n: `home.footer.*` di `messages/{id,en}.json`
 
 ### Overlay Gate Threads
 
+> **Digantikan sejak 0.7.0** oleh kartu ajakan yang bisa ditutup di Beranda (`docs/66` §5). Bagian ini disimpan sebagai riwayat.
+
 Overlay Dialog sekali pakai di atas semua rute (bukan bagian scroll Beranda). Spek: `docs/34-threads-gate-spec.md`.
 
 Visual:

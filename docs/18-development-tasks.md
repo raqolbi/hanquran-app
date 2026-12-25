@@ -1565,6 +1565,23 @@ Catatan lingkungan: `npm run lint` tidak dapat dijalankan karena ESLint bukan de
 - [ ] [TEST] P15-12 — test & uji perangkat (P1) — unit test ✅ (`word-clip`, `word-loop-engine`), uji web Playwright ✅ (meleset ≤ 31 ms); uji iPhone & APK Android ⏳
 ---
 
+# 🧭 Phase 16 — Rilis 0.7.0 (25 Des 2026)
+
+**Status:** ✅ Kode selesai — uji HP menunggu (P16-9)
+**Spek:** [`docs/66-rilis-0.7.0-spec.md`](./66-rilis-0.7.0-spec.md)
+
+- [x] [NEW] P16-1 — Data juz, atribusi, dan pembaca rujukan ayat (P0)
+- [x] [NEW] P16-2 — Lembar **Ke ayat** di halaman surat (P0)
+- [x] [NEW] P16-3 — Filter Juz dan baris **Buka** di pencarian (P0)
+- [x] [NEW] P16-4 — Sakelar Mode Murotal di pemutar (P0)
+- [x] [NEW] P16-5 — Salin dan bagikan ayat, web dan APK (P0) — APK belum diuji di HP
+- [x] [UPDATE] P16-6 — Gerbang Threads diganti kartu ajakan (P0)
+- [x] [NEW] P16-7 — Info aplikasi Android (P1)
+- [x] [DOC] P16-8 — `CONTRIBUTING.md`, README, `RELEASE.md` (P1)
+- [ ] [TEST] P16-9 — Uji §10 di HP, lalu tag `v0.7.0` (P0)
+
+---
+
 # 🏁 6. MVP Checklist
 
 Gunakan checklist ini untuk tracking progress sprint. Copy ke project management tool (GitHub Issues, Jira, Notion, dll.).

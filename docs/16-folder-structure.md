@@ -72,7 +72,7 @@ app/
 ```
 components/
 ├─ ui/                   # primitives: button, dialog, drawer, select, switch, segmented-control
-├─ shared/               # Logo, ThreadsGate, InstallBanner, ErrorBoundary, ErrorFallback,
+├─ shared/               # Logo, InstallBanner, ErrorBoundary, ErrorFallback,
 │                        # LocaleText, AppToastHost, PwaSplashDismisser
 ├─ providers/            # AppProviders, IntlProvider, AccessibilityProvider, NativeShellBootstrap
 │
@@ -109,7 +109,7 @@ Semua hook client-side, nama file `use-*.ts`. Kelompok utama:
 | Offline | `use-surah-offline-download`, `use-surah-offline-ready` |
 | Tampilan | `use-reading-display`, `use-arabic-text-size`, `use-surah-detail-bottom-inset`, `use-media-query`, `use-is-client` |
 | Sorot kata | `use-active-word-range` (`docs/37`) |
-| Lain-lain | `use-persist-last-viewed`, `use-track-surah-opened`, `use-install-prompt`, `use-threads-gate` |
+| Lain-lain | `use-persist-last-viewed`, `use-track-surah-opened`, `use-install-prompt` |
 
 ---
 

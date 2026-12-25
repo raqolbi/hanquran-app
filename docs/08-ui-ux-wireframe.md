@@ -170,11 +170,13 @@ Elemen penting lain muncul di konteks layar:
 | Focus Mode | Hafalan bebas distraksi | P1 |
 | Settings | Preference dan cache management | P1 |
 | Empty / Error / Offline State | Menjaga UX saat data belum tersedia | P0 |
-| Overlay Gate Threads | Ajak buka Threads sekali (gimmick pemasaran, bukan verifikasi follow) | P2 |
+| Kartu ajakan | Satu kartu yang bisa ditutup: pasang PWA, aplikasi Android, atau Threads (`docs/66` §6.3) | P2 |
 
 Spek overlay: `docs/34-threads-gate-spec.md`. Muncul di atas semua rute sampai completed; bukan rute baru.
 
 ### Overlay Gate Threads (sekali)
+
+> **Digantikan sejak 0.7.0** oleh kartu ajakan yang bisa ditutup di Beranda (`docs/66` §5). Bagian ini disimpan sebagai riwayat.
 
 Setelah splash, Dialog tanpa tombol tutup. Dua aksi: **Buka Threads** (primary) lalu **Lanjut** (secondary, disabled 5 detik setelah Threads diketuk).
 
@@ -1551,6 +1553,8 @@ Label utama bisa memakai ikon + angka.
 ---
 
 ## ThreadsGate
+
+> **Digantikan sejak 0.7.0** oleh kartu ajakan yang bisa ditutup di Beranda (`docs/66` §5). Bagian ini disimpan sebagai riwayat.
 
 Overlay sekali di peluncuran (`docs/34-threads-gate-spec.md`).
 

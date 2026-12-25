@@ -67,7 +67,8 @@ Variabel opsional yang **sudah** dipakai kode (set di Settings → Environment V
 | Variabel | Fungsi |
 |----------|--------|
 | `NEXT_PUBLIC_SITE_URL` | Domain final untuk canonical/sitemap (`lib/site-url.ts`) |
-| `NEXT_PUBLIC_AUTHOR_NAME`, `NEXT_PUBLIC_AUTHOR_THREADS_URL`, `NEXT_PUBLIC_AUTHOR_X_URL`, `NEXT_PUBLIC_ORGANIZATION_URL` | Tautan pembuat di Gerbang Threads & footer Beranda (`docs/26` §4.5) |
+| `NEXT_PUBLIC_AUTHOR_NAME`, `NEXT_PUBLIC_AUTHOR_THREADS_URL`, `NEXT_PUBLIC_AUTHOR_X_URL`, `NEXT_PUBLIC_ORGANIZATION_URL` | Tautan pembuat di ajakan Threads & footer Beranda (`docs/26` §4.5) |
+| `NEXT_PUBLIC_ANDROID_APP_URL` | Tautan aplikasi Android di Beranda & Pengaturan; `-` = disembunyikan (`docs/66` §6.4) |
 
 Vercel menyediakan `VERCEL_ENV` (`production` | `preview` | `development`) tanpa konfigurasi manual.
 

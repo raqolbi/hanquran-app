@@ -10,7 +10,7 @@ Dokumen ini memetakan pohon komponen **aktual** HanQuran untuk developer baru: s
 
 - **Halaman:** Beranda, Surah Detail, Mode Fokus, Pengaturan, Tentang.
 - **Pola server/client:** `app/page.tsx` dan `app/surah/[id]/page.tsx` adalah **server component** (SSG) yang mengirim seed data ke client component (`HomeClient`, `SurahDetailClient`). Mode Fokus & Pengaturan adalah client page.
-- **Global:** `AppProviders` membungkus semua halaman (i18n, aksesibilitas, gerbang Threads, toast, splash PWA, shell native).
+- **Global:** `AppProviders` membungkus semua halaman (i18n, aksesibilitas, toast, splash PWA, shell native).
 - **Primitives:** `components/ui/*` di atas `@base-ui/react`.
 
 ---
@@ -19,7 +19,7 @@ Dokumen ini memetakan pohon komponen **aktual** HanQuran untuk developer baru: s
 
 ```
 RootLayout (app/layout.tsx)
-├─ skrip pra-paint: locale, PWA launch, gerbang Threads (docs/21 §5.6, docs/34 §14)
+├─ skrip pra-paint: locale, PWA launch (docs/21 §5.6)
 ├─ JsonLd (WebSite)
 ├─ #pwa-splash
 ├─ AppProviders
@@ -28,7 +28,6 @@ RootLayout (app/layout.tsx)
 │        └─ AccessibilityProvider
 │           ├─ NativeShellBootstrap      (Android: status bar, back button)
 │           ├─ PwaSplashDismisser
-│           ├─ ThreadsGate               (overlay sekali; tidak tampil bila env URL Threads dikosongkan)
 │           ├─ AppToastHost
 │           └─ {halaman}
 └─ <Analytics/>                          (Vercel, web production saja)
@@ -125,7 +124,7 @@ Tentang — app/settings/about/page.tsx (client)
 | Komponen | Tanggung jawab |
 |----------|----------------|
 | `Logo` | Brand mark via `next/image` (`public/branding/*`) |
-| `ThreadsGate` | Overlay kustom (bukan `Dialog`) sekali pakai; `docs/34` |
+| `HomeInvites` | Satu kartu ajakan di Beranda; `docs/66` §6.3 |
 | `InstallBanner` | Ajakan instal PWA (disembunyikan di native) |
 | `LocaleText` | Render teks `id` + `en` sekaligus, dipilih CSS sebelum paint (`docs/21` §5.6) |
 | `ErrorBoundary`, `ErrorFallback` (`DataLoadErrorFallback`) | Penanganan error render & gagal muat data |

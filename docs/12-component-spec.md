@@ -40,7 +40,7 @@
 | 26 | EmptyState | markup kosong inline di `HomeClient` | ⚪ Bukan komponen terpisah |
 | 27 | Logo / LogoWithText | `components/shared/Logo.tsx` | ✅ Ada |
 | 28 | HomeFooter | `components/home-footer.tsx` | ✅ Ada |
-| 29 | ThreadsGate | `components/shared/threads-gate.tsx` | ✅ Ada |
+| 29 | ThreadsGate | — | 🗑️ dihapus di 0.7.0, diganti `HomeInvites` (`docs/66` §6.3) |
 
 Legenda: ✅ ada · ⚪ digabung ke komponen lain · ⏸️ ditunda · 🗑️ dihapus (tidak dipakai) · 🚫 tidak ada.
 
@@ -153,7 +153,7 @@ Komponen di dokumen ini dipetakan ke modul pada `05-module-catalog.md`. Untuk na
 | EmptyState            | Shared           | —                                                                       |
 | Logo / LogoWithText   | Shared           | Brand mark (lihat `branding/logo-guidelines.md`)                        |
 | HomeFooter            | Shared           | Footer kredit Beranda — `components/home-footer.tsx`                  |
-| ThreadsGate           | Shared           | Overlay sekali — `docs/34-threads-gate-spec.md`                       |
+| HomeInvites           | Beranda          | Satu kartu ajakan yang bisa ditutup — `docs/66` §6.3                  |
 
 ---
 
@@ -2271,6 +2271,8 @@ app/page.tsx  → setelah grid daftar surat, di dalam <main>
 ---
 
 # 29. ThreadsGate
+
+> **Digantikan sejak 0.7.0** oleh kartu ajakan yang bisa ditutup di Beranda (`docs/66` §5). Bagian ini disimpan sebagai riwayat.
 
 ## Purpose
 

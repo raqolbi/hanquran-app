@@ -7,7 +7,7 @@
 [![License: HCCL v1.0](https://img.shields.io/badge/License-HCCL%20v1.0-2ea44f)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000?style=flat&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/tests-503%20passing-brightgreen)](./tests)
+[![Tests](https://img.shields.io/badge/tests-567%20passing-brightgreen)](./tests)
 
 Repository: [github.com/raqolbi/hanquran-app](https://github.com/raqolbi/hanquran-app)
 
@@ -38,6 +38,10 @@ Alur inti yang dituju:
 Buka aplikasi → Pilih surat → Putar audio → Aktifkan repeat → Mode fokus → Hafal
 ```
 
+### Aplikasi Android HanQuran
+
+Selain versi web di repo ini, ada [aplikasi Android HanQuran](https://store.qolcore.com/p/?s=hanquran) yang gratis diunduh. Aplikasi itu menambah rencana hafalan, tes, dan jadwal murajaah untuk Juz 30. **HanQuran Pro** membuka alat yang sama untuk semua juz dengan sekali bayar. Semua fitur di repo ini tetap gratis.
+
 ### Fokus aplikasi
 
 - Hafalan (tahfidz) dengan **pengulangan** ayat / rentang ayat / seluruh surat
@@ -51,13 +55,13 @@ Buka aplikasi → Pilih surat → Putar audio → Aktifkan repeat → Mode fokus
 
 | Aspek | Keterangan |
 |-------|------------|
-| **Versi** | `0.6.0` (belum di-tag) |
+| **Versi** | `0.7.0` (belum di-tag) |
 | **Scope** | MVP V1 dibekukan di [`docs/20-mvp-freeze.md`](./docs/20-mvp-freeze.md) |
-| **Implementasi** | Core MVP + Growth `0.2.0`–`0.6.0` — lihat [`RELEASE.md`](./RELEASE.md) |
-| **Pengujian** | 503 test (Vitest), semua lulus; `typecheck` & `lint` di CI |
+| **Implementasi** | Core MVP + Growth `0.2.0`–`0.7.0` — lihat [`RELEASE.md`](./RELEASE.md) |
+| **Pengujian** | 567 test (Vitest), semua lulus; `typecheck` & `lint` di CI |
 | **Deploy** | PWA di [Vercel](./docs/25-deployment-vercel.md); Android via Capacitor ([`docs/32`](./docs/32-capacitor-android-platform.md)) |
 
-**Sudah diimplementasikan** (diverifikasi dari codebase): daftar 114 surat (di-SSG, ada di HTML awal), detail surat (SSG + SEO), audio player (kecepatan putar 0.5×–1.5×, prefetch ayat berikutnya), 14 qari, **sorot kata** (12 qari, data quran-align), **Ulang Kata** (ketuk/seret kata + jeda menirukan), repeat engine + badge progress `x/y`, mode fokus (+ pintasan keyboard), **Mode Murotal**, Media Session (lock screen), favorit surat, lanjutkan hafalan, auto follow playback, layar Tentang HanQuran, i18n UI (`id` / `en`), unduh offline per surat, Service Worker, PWA (manifest, install prompt, offline shell, splash), Vercel Analytics, aplikasi Android (Capacitor), Gerbang Threads, font Amiri Quran untuk rasm Utsmani.
+**Sudah diimplementasikan** (diverifikasi dari codebase): daftar 114 surat (di-SSG, ada di HTML awal), detail surat (SSG + SEO), audio player (kecepatan putar 0.5×–1.5×, prefetch ayat berikutnya), 14 qari, **sorot kata** (12 qari, data quran-align), **Ulang Kata** (ketuk/seret kata + jeda menirukan), repeat engine + badge progress `x/y`, mode fokus (+ pintasan keyboard), **Mode Murotal**, Media Session (lock screen), favorit surat, lanjutkan hafalan, auto follow playback, layar Tentang HanQuran, i18n UI (`id` / `en`), unduh offline per surat, Service Worker, PWA (manifest, install prompt, offline shell, splash), Vercel Analytics, aplikasi Android (Capacitor), lompat ke ayat & juz, salin & bagikan ayat, font Amiri Quran untuk rasm Utsmani.
 
 **Belum selesai / di luar MVP V1** (dokumentasi resmi): uji perangkat iPhone & APK untuk Ulang Kata / audio offline / kecepatan putar, sorot kata untuk Al-Juhaynee & Warsh, persist posisi audio, verifikasi E2E offline, error tracking produksi, seluruh kriteria rilis di [`docs/20-mvp-freeze.md`](./docs/20-mvp-freeze.md) §9.
 
@@ -116,10 +120,10 @@ Pratinjau antarmuka HanQuran — mobile-first, UI Bahasa Indonesia (diambil dari
 
 | Fitur | Deskripsi |
 |-------|-----------|
-| **Beranda** | 114 surat, pencarian (nama, arti, nomor), filter favorit, kartu Lanjutkan Membaca (posisi terakhir dibaca) |
-| **Detail Surat** | Ayat rasm Utsmani (font Amiri Quran), **sorot kata saat tilawah** (12 dari 14 qari), terjemahan & transliterasi (toggle), favorit, audio per ayat, unduh offline |
+| **Beranda** | 114 surat, pencarian (nama, arti, nomor, atau rujukan seperti `2:255` dan `juz 30`), filter favorit & juz, kartu Lanjutkan Membaca (posisi terakhir dibaca) |
+| **Detail Surat** | Ayat rasm Utsmani (font Amiri Quran), **sorot kata saat tilawah** (12 dari 14 qari), terjemahan & transliterasi (toggle), favorit, audio per ayat, unduh offline, **lompat ke ayat**, **salin & bagikan ayat** |
 | **Pengulangan** | 1×, 3×, 5×, 10×, 25×, 50×, tanpa batas — untuk ayat aktif, rentang ayat, atau seluruh surat; badge progres `x/y` |
-| **Mode Murotal** | Tilawah berkelanjutan ke ayat & surat berikutnya sampai dihentikan |
+| **Mode Murotal** | Tilawah berkelanjutan ke ayat & surat berikutnya sampai dihentikan; sakelarnya ada di pemutar audio |
 | **Layar kunci** | Kontrol putar/jeda & ayat sebelum/berikut di notifikasi / layar kunci (Media Session; Android: notifikasi media) |
 | **Kecepatan Putar** | 0.5× – 1.5× di pemutar audio (nada tidak berubah), tersimpan otomatis |
 | **Ulang Kata** | Ketuk kata di ayat aktif → diulang terus; tekan lama lalu seret → ulang rentang kata; jeda menirukan 0–3 dtk |
@@ -292,11 +296,12 @@ Variabel opsional (dibaca saat **build**, ubah → build ulang / redeploy):
 |----------|--------|
 | `NEXT_PUBLIC_SITE_URL` | Domain final untuk canonical, sitemap, robots (wajib di Vercel Production) |
 | `NEXT_PUBLIC_AUTHOR_NAME` | Nama pembuat di footer Beranda |
-| `NEXT_PUBLIC_AUTHOR_THREADS_URL` | Tautan Threads di Gerbang Threads & footer; handle `@nama` di teks gerbang ikut berubah |
+| `NEXT_PUBLIC_AUTHOR_THREADS_URL` | Tautan Threads di kartu ajakan & footer; handle `@nama` di teks ajakan ikut berubah |
 | `NEXT_PUBLIC_AUTHOR_X_URL` | Tautan X di footer |
 | `NEXT_PUBLIC_ORGANIZATION_URL` | Tautan organisasi (Qolcore) di footer |
+| `NEXT_PUBLIC_ANDROID_APP_URL` | Tautan aplikasi Android di Beranda & Pengaturan |
 
-Tidak dipasang → nilai bawaan. Dikosongkan (`NAMA=`) atau diisi `-` → elemen disembunyikan (URL Threads kosong juga mematikan Gerbang Threads). URL harus `https://`; nilai tidak valid ikut disembunyikan. Rincian: [`docs/26-about-screen-spec.md`](./docs/26-about-screen-spec.md) §4.5.
+Tidak dipasang → nilai bawaan. Dikosongkan (`NAMA=`) atau diisi `-` → elemen disembunyikan (URL Threads kosong juga mematikan ajakan Threads). URL harus `https://`; nilai tidak valid ikut disembunyikan. Rincian: [`docs/26-about-screen-spec.md`](./docs/26-about-screen-spec.md) §4.5.
 
 Variabel khusus (mis. Sentry) dapat ditambahkan saat Phase 8 release monitoring diimplementasikan — lihat [`docs/18-development-tasks.md`](./docs/18-development-tasks.md).
 
@@ -308,7 +313,7 @@ Variabel khusus (mis. Sentry) dapat ditambahkan saat Phase 8 release monitoring 
 npm run test
 ```
 
-- **503 test / 99 file** di `tests/` (Vitest + fake-indexeddb; environment default `node`, file yang butuh DOM memakai `// @vitest-environment jsdom`) — semua lulus per 2 Nov 2026
+- **567 test / 110 file** di `tests/` (Vitest + fake-indexeddb; environment default `node`, file yang butuh DOM memakai `// @vitest-environment jsdom`) — semua lulus per 25 Des 2026
 - Konfigurasi: `vitest.config.ts`, setup: `tests/setup.ts`
 
 ---
@@ -338,7 +343,7 @@ npm run android:bundle        # AAB release (butuh keystore — lihat di bawah)
 |------|------------------|
 | Spek platform & fase A0–A5 | [`docs/32-capacitor-android-platform.md`](./docs/32-capacitor-android-platform.md) |
 | Privacy / Data safety Play | [`docs/33-play-store-privacy-and-data-safety.md`](./docs/33-play-store-privacy-and-data-safety.md) |
-| Overlay Gate Threads | [`docs/34-threads-gate-spec.md`](./docs/34-threads-gate-spec.md) |
+| Rilis 0.7.0: lompat ayat, bagikan, kartu ajakan | [`docs/66-rilis-0.7.0-spec.md`](./docs/66-rilis-0.7.0-spec.md) |
 | Keystore lokal | `android/keystore.properties.example` → salin ke `keystore.properties` (**jangan commit**) |
 | CI export | `.github/workflows/android-export.yml` |
 | CI AAB (opsional) | `.github/workflows/android-aab.yml` (`workflow_dispatch` / tag `v*`) |
@@ -367,7 +372,8 @@ Catatan rilis: [`RELEASE.md`](./RELEASE.md).
 | [`docs/30-offline-behavior-spec.md`](./docs/30-offline-behavior-spec.md) | Perilaku offline (+ addendum APK) |
 | [`docs/32-capacitor-android-platform.md`](./docs/32-capacitor-android-platform.md) | Platform Capacitor Android |
 | [`docs/33-play-store-privacy-and-data-safety.md`](./docs/33-play-store-privacy-and-data-safety.md) | Privasi & Data safety Play |
-| [`docs/34-threads-gate-spec.md`](./docs/34-threads-gate-spec.md) | Overlay Gate Threads (sekali, gimmick) |
+| [`docs/34-threads-gate-spec.md`](./docs/34-threads-gate-spec.md) | Gerbang Threads (dihapus di 0.7.0, riwayat) |
+| [`docs/66-rilis-0.7.0-spec.md`](./docs/66-rilis-0.7.0-spec.md) | Spesifikasi rilis 0.7.0 |
 | [`docs/35-seo-spec.md`](./docs/35-seo-spec.md) | SEO & discoverability |
 | [`docs/36-performance-cwv.md`](./docs/36-performance-cwv.md) | Performa beranda & Core Web Vitals |
 | [`docs/37-word-highlight-spec.md`](./docs/37-word-highlight-spec.md) | Sorot kata saat tilawah (data quran-align) |
@@ -413,7 +419,7 @@ non-komersial, dan pull request sesuai HCCL.
 3. Pastikan `npm run test` dan `npm run build` lulus.
 4. Buka Pull Request ke `main` dengan deskripsi perubahan dan tautan ke task di [`docs/18-development-tasks.md`](./docs/18-development-tasks.md) jika ada.
 
-Belum ada `CONTRIBUTING.md` terpisah; panduan ini dan `docs/SETUP.md` menjadi referensi sementara.
+Panduan lengkap: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ---
 

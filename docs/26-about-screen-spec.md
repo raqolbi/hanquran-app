@@ -99,7 +99,7 @@ Tambahan kategori teknologi **tidak** ditampilkan — hanya sumber data konten.
 
 ### 4.5 Kredit Pembuat (Beranda)
 
-Konstanta di `lib/app-about.ts` — dipakai oleh `HomeFooter` di Beranda dan Overlay Gate Threads. Layar Tentang **tidak** menampilkan tautan pembuat (hanya Sumber Data & Repository).
+Konstanta di `lib/app-about.ts` — dipakai oleh `HomeFooter` dan kartu ajakan di Beranda. Layar Tentang **tidak** menampilkan tautan pembuat (hanya Sumber Data & Repository).
 
 | Konstanta | Env pengganti (opsional, saat build) | Nilai bawaan |
 |-----------|--------------------------------------|--------------|
@@ -117,7 +117,8 @@ Aturan env:
 
 | Env dikosongkan | Yang hilang |
 |-----------------|-------------|
-| `NEXT_PUBLIC_AUTHOR_THREADS_URL` | Tautan Threads di footer **dan** seluruh Gerbang Threads (tidak di-SSR, tanpa scroll lock) |
+| `NEXT_PUBLIC_AUTHOR_THREADS_URL` | Tautan Threads di footer **dan** kartu ajakan Threads |
+| `NEXT_PUBLIC_ANDROID_APP_URL` | Semua info aplikasi Android: kartu Beranda, footer, dan Pengaturan (`docs/66` §6) |
 | `NEXT_PUBLIC_AUTHOR_X_URL` | Tautan X di footer (pemisah `·` ikut menyesuaikan) |
 | `NEXT_PUBLIC_AUTHOR_NAME` | Baris "Dibuat oleh …" |
 | `NEXT_PUBLIC_ORGANIZATION_URL` | Baris "Sebuah karya dari Qolcore" |
@@ -126,7 +127,7 @@ Aturan env:
 - URL hanya diterima bila `https://` (`resolvePublicUrl`); nilai tidak valid (mis. `javascript:`, `http://`) **disembunyikan** + `console.warn` saat build.
 - Contoh di `.env.example`.
 
-Overlay Gate Threads memakai **konstanta yang sama** — jangan duplikasi URL (`docs/34-threads-gate-spec.md`).
+Kartu ajakan Threads memakai **konstanta yang sama** — jangan duplikasi URL (`docs/66` §5).
 
 Teks UI: `messages` → `home.footer.*`
 

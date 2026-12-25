@@ -92,7 +92,8 @@ Dipakai hanya untuk nilai yang harus terbaca **sinkron sebelum paint** atau per-
 | Kunci | Storage | Isi | Pemilik |
 |-------|---------|-----|---------|
 | `hanquran:app-locale` | localStorage | Cache locale untuk paint pertama (sumber kebenaran tetap Dexie) | `lib/app-locale.ts` |
-| `hanquran:threads-gate-completed` | localStorage | Gerbang Threads sudah diselesaikan | `lib/threads-gate.ts` |
+| `hanquran:threads-gate-completed` | localStorage | Ajakan Threads sudah dibuka atau ditutup | `lib/threads-gate.ts` |
+| `hanquran:home-invites` | localStorage | Hari pemakaian & ajakan Beranda yang sudah ditutup | `lib/home-invites.ts` |
 | `hanquran:install-banner-dismissed` | localStorage | Banner instal PWA ditutup | `lib/install-prompt.ts` |
 | `hanquran:murotal-pending-play` | sessionStorage | Lanjutan Murotal lintas surat (hard navigation) | `lib/murotal-pending-play.ts` |
 
@@ -382,7 +383,7 @@ Tabel ini adalah daftar lengkap state pada MVP. Setiap penambahan state wajib me
 | Rentang kata aktif                 | React Local State (`useActiveWordRange`) | Tidak | React Local State |
 | Penyimpanan tersedia (`persistenceAvailable`) | Zustand | Tidak | Zustand |
 | Cache locale paint pertama         | localStorage       | Ya        | `hanquran:app-locale` |
-| Gerbang Threads selesai            | localStorage       | Ya        | `hanquran:threads-gate-completed` |
+| Ajakan Threads selesai             | localStorage       | Ya        | `hanquran:threads-gate-completed` |
 | Banner instal ditutup              | localStorage       | Ya        | `hanquran:install-banner-dismissed` |
 | Lanjutan Murotal lintas surat      | sessionStorage     | Per sesi  | `hanquran:murotal-pending-play` |
 | Status koneksi                     | Zustand            | Tidak     | Zustand            |
